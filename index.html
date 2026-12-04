@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لقطة</title>
+<meta name="description" content="لقطة — محرر فيديو مجاني وبسيط يجهّز فيديوهاتك لتيك توك بمقاس 9:16">
+<meta property="og:title" content="لقطة — محرر فيديو لتيك توك">
+<meta property="og:description" content="ادمج مقاطعك، أضف الموسيقى والنصوص والأعلام والفلاتر، وصدّر فيديو جاهزاً لتيك توك. مجاناً ومن المتصفح.">
+<meta name="theme-color" content="#12121a">
+<!-- ===== Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID (and in ads.txt) ===== -->
+<meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+<!-- optional: ID of a display ad unit you create in AdSense (leave empty to use Auto ads only) -->
+<meta name="laqta-ad-slot" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9ae52'/%3E%3Cpath d='M24 18v28l22-14z' fill='%2312121a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --night:#12121a;--well:#1a1a25;--line:#2c2c3b;--paper:#f3f1ea;--mute:#9a9cb5;
+  --gold-hi:#f7df95; --gold:#d9ae52; --gold-lo:#a9792a; --gold-ink:#1d1503;
+  --rose:#ea5a92;
+  --display:"Reem Kufi","Tajawal",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,sans-serif;
+  --rail:84px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:760px;margin:0 auto;padding:12px 12px 36px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margin:0;color:var(--rose)}
+.brand span{color:var(--mute);font-size:14px;white-space:nowrap}
+.topacts{display:flex;gap:8px}
+.gold{border:1px solid var(--gold-hi);color:var(--gold-ink);font-weight:800;
+  background:linear-gradient(165deg,var(--gold-hi) 0%,var(--gold) 36%,var(--gold-lo) 72%,#e3c36c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,55,5,.4),0 2px 0 rgba(0,0,0,.45)}
+.gold:active{transform:translateY(1px);filter:brightness(.94)}
+.gold:disabled{filter:grayscale(.6) brightness(.7);cursor:not-allowed}
+.pill{border-radius:999px;padding:8px 20px;min-height:44px;font-size:17px}
+.pill.sm{min-height:38px;padding:5px 16px;font-size:15px}
+#exportBtn{background:#ffe100;border:3px solid var(--rose);color:#1d1503;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.key[data-k=add]{border:3px solid var(--rose)}
+.plain{border:1px solid var(--line);background:var(--well);border-radius:999px;padding:6px 16px;min-height:38px;font-weight:700}
+.bench{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);gap:10px;align-items:start}
+@media (min-width:600px){:root{--rail:108px}}
+.rail{background:var(--well);border:1px solid var(--line);border-radius:20px;padding:7px;display:flex;flex-direction:column;gap:7px;position:relative}
+.rail::before{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:-6px;border-inline-start:2px dashed var(--line)}
+.key{border-radius:14px;padding:6px 3px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;width:100%;min-width:0}
+.key svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.key b{font-size:14px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.key small{font-size:11px;font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.key[aria-pressed=true]{box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--gold-hi),inset 0 1px 0 rgba(255,255,255,.65)}
+@media (min-width:600px){.key{min-height:80px}.key b{font-size:16px}.key small{font-size:12.5px}.key svg{width:26px;height:26px}}
+.gold{font-weight:900;color:#0a0700;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.pill{font-size:18px}.pill.sm{font-size:16.5px}
+.key b{font-size:15px;font-weight:900}
+.key small{font-size:11.5px;font-weight:800;color:#2a1c02}
+.key svg{stroke-width:2.2}
+.plain{font-weight:800;color:#fff;border-color:#5a5b74}
+.seg button{font-weight:800}
+@media (min-width:600px){.key b{font-size:17.5px}.key small{font-size:13px}}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;align-self:center}
+.stage{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.selbox{position:absolute;border:2px dashed #fff;border-radius:6px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.guide{position:absolute;inset:0;pointer-events:none}
+.guide i{position:absolute;background:rgba(234,90,146,.26);border:1px dashed rgba(234,90,146,.95)}
+.guide .gt{top:0;left:0;right:0;height:8%}
+.guide .gb{bottom:0;left:0;right:0;height:22%}
+.guide .gs{right:0;width:15%;top:38%;bottom:22%}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;direction:ltr;font-weight:700}
+.vollbl{color:var(--mute);font-size:13.5px;margin-inline-start:auto}
+input[type=range]{accent-color:var(--gold);width:100%;min-width:0;height:28px;margin:0}
+.panel{background:var(--well);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phead h2{margin:0;font-size:19px;font-weight:800}
+.pbody{display:flex;flex-direction:column;gap:12px}
+.hint{color:var(--mute);font-size:13.5px;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:2px}
+.field label,.lbl{font-size:13.5px;color:var(--mute);font-weight:700}
+.val{font-variant-numeric:tabular-nums;color:var(--paper);direction:ltr;display:inline-block}
+.itembar{border:1px dashed var(--gold);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.clips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.clip{display:flex;gap:8px;align-items:center;padding:7px;border-radius:12px;background:var(--night);border:1px solid var(--line)}
+.clip.sel{border-color:var(--gold)}
+.clip .pick{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;text-align:start}
+.clip .th{width:38px;height:58px;flex:none;border-radius:7px;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mute);font-weight:800}
+.clip .meta{min-width:0;flex:1}
+.clip .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.clip .du{display:block;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--well);display:grid;place-items:center;font-size:16px;line-height:1;flex:none}
+.ico:disabled{opacity:.35}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.chip{border:2px solid var(--line);background:var(--night);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:13.5px;font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
+.chip .sw{width:100%;aspect-ratio:4/3;border-radius:7px;background:linear-gradient(135deg,#7b4fa8 0 28%,#e8703a 28% 60%,#3c86b4 60%)}
+.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:220px;overflow-y:auto}
+.emo button{border:1px solid var(--line);background:var(--night);border-radius:10px;height:46px;font-size:26px;line-height:1;padding:0;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 13px;color:var(--mute);min-height:38px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--gold-hi)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:3px solid var(--line)}
+.dot[aria-pressed=true]{border-color:var(--paper)}
+textarea,select{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+textarea{resize:vertical;min-height:60px}
+.sheet{position:fixed;inset:0;background:rgba(8,8,12,.88);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.card{background:var(--well);border:1px solid var(--line);border-radius:20px;padding:18px;width:min(100%,400px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:22px;margin:0;font-weight:800;color:var(--gold-hi)}
+.card video{width:100%;max-height:46vh;border-radius:12px;background:#000}
+progress{width:100%;height:10px;accent-color:var(--gold)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--night);padding:10px 16px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.adwrap{border:1px solid var(--line);border-radius:14px;padding:8px;min-height:100px;background:#0e0e15;margin-top:18px}
+.adwrap .adlbl{display:block;font-size:11px;color:var(--mute);margin-bottom:4px}
+.content{max-width:760px;margin:8px auto 0;padding:0 16px 24px;display:flex;flex-direction:column;gap:22px}
+.content h2{font-size:22px;margin:0 0 6px;color:var(--gold-hi)}
+.content h3{font-size:17px;margin:12px 0 4px}
+.content p,.content li{color:#d9d7e2;font-size:15.5px;line-height:1.75;margin:0 0 6px}
+.content ol,.content ul{margin:0;padding-inline-start:22px}
+.content details{background:var(--well);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.content summary{cursor:pointer;font-weight:800}
+.content table{border-collapse:collapse;width:100%;font-size:14.5px}
+.content td,.content th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start}
+.foot{max-width:760px;margin:0 auto;padding:18px 16px 32px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot a{color:var(--gold-hi)}
+html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important}
+.hold{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;bottom:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1 data-t="brand">لقطة</h1><span data-t="tag">محرر فيديو</span></div>
+    <div class="topacts">
+      <button class="gold pill sm" id="langBtn">English</button>
+      <button class="gold pill sm" id="exportBtn" data-t="export">تصدير</button>
+    </div>
+  </header>
+  <div class="bench">
+    <nav class="rail" id="railA" aria-label="أدوات المقاطع"></nav>
+    <div class="mid">
+      <div class="stage" id="stage">
+        <canvas id="cv" width="405" height="720"></canvas>
+        <div class="guide" id="guide" hidden><i class="gt"></i><i class="gb"></i><i class="gs"></i></div>
+        <div class="selbox" id="selBox" hidden></div>
+      </div>
+    </div>
+    <nav class="rail" id="railB" aria-label="أدوات الإضافة"></nav>
+  </div>
+  <div class="transport">
+    <button class="gold pill" id="playBtn" data-t="play">تشغيل</button>
+    <span class="time" id="timeLbl">0:00 / 0:00</span>
+    <span class="vollbl" id="volLbl"></span>
+    <input type="range" id="scrub" dir="ltr" min="0" max="1000" value="0" aria-label="موضع التشغيل" disabled>
+  </div>
+  <section class="panel" id="panel">
+    <div class="phead"><h2 id="pTitle"></h2><button class="gold pill sm" id="pClose" data-t="close">إغلاق</button></div>
+    <div class="itembar" id="itemBar" hidden>
+      <div class="row"><span class="lbl" id="itemName"></span></div>
+      <div class="field"><label for="itSize" data-t="size">الحجم</label><input type="range" id="itSize" dir="ltr" min="0" max="100" value="50"></div>
+      <div class="field" id="itHBox"><label for="itH" data-t="height">الارتفاع</label><input type="range" id="itH" dir="ltr" min="3" max="100" value="20"></div>
+      <div class="row"><button class="plain" id="itDel" data-t="removeItem">حذف العنصر</button><span class="hint" data-t="dragHint">اسحب العنصر على الفيديو لتحريكه.</span></div>
+    </div>
+    <div class="pbody" data-panel="clips">
+      <ul class="clips" id="clipList"></ul>
+      <p class="hint" id="totalLbl"></p>
+      <p class="hint" data-t="clipsHint">المقاطع تُدمج بالترتيب من الأعلى إلى الأسفل. اضغط مقطعاً لاختياره، واستخدم الأسهم لتغيير ترتيبه.</p>
+    </div>
+    <div class="pbody" data-panel="edit" hidden>
+      <p class="hint" id="trimTitle"></p>
+      <div id="trimBox" hidden>
+        <div class="field"><label for="trimIn"><span data-t="start">البداية</span> <span class="val" id="trimInV">0:00</span></label>
+          <input type="range" id="trimIn" dir="ltr" min="0" max="1" step="0.05" value="0"></div>
+        <div class="field"><label for="trimOut"><span data-t="end">النهاية</span> <span class="val" id="trimOutV">0:00</span></label>
+          <input type="range" id="trimOut" dir="ltr" min="0" max="1" step="0.05" value="1"></div>
+        <p class="hint" id="trimLen"></p>
+      </div>
+      <div class="row"><span class="lbl" data-t="fitLbl">المقاس داخل إطار تيك توك</span>
+        <div class="seg"><button id="fitCover" aria-pressed="true" data-t="fitCover">ملء الإطار</button><button id="fitContain" aria-pressed="false" data-t="fitContain">إظهار كامل</button></div></div>
+      <div class="row"><button class="plain" id="guideBtn" aria-pressed="false" data-t="guide">إظهار مناطق أزرار تيك توك</button></div>
+    </div>
+    <div class="pbody" data-panel="cover" hidden>
+      <p class="hint" data-t="coverHint">أضف تغطية ثم اسحبها فوق الشعار أو الرسمة التي تريد إخفاءها.</p>
+      <div class="row">
+        <button class="gold pill sm" data-cover="blur" data-t="coverBlur">تمويه</button>
+        <button class="gold pill sm" data-cover="black" data-t="coverBlack">أسود</button>
+        <button class="gold pill sm" data-cover="white" data-t="coverWhite">أبيض</button>
+      </div>
+    </div>
+    <div class="pbody" data-panel="image" hidden>
+      <div class="row"><button class="gold pill sm" id="imgBtn" data-t="pickImg">اختر صورة أو شعاراً</button></div>
+      <p class="hint" data-t="imgHint">الصورة تظهر فوق الفيديو. اسحبها لمكانها وغيّر حجمها.</p>
+      <input type="file" id="imgIn" accept="image/*" hidden>
+    </div>
+    <div class="pbody" data-panel="flags" hidden>
+      <div class="field"><label for="flagSize"><span data-t="flagSize">حجم العلم</span> <span class="val" id="flagSizeV">20%</span></label>
+        <input type="range" id="flagSize" dir="ltr" min="0" max="100" value="23"></div>
+      <div class="row"><button class="gold pill sm" id="flagDel" data-t="flagDel">حذف العلم</button><button class="plain" id="flagDelAll" data-t="flagDelAll">حذف كل الأعلام</button></div>
+      <p class="hint" data-t="flagHint">اضغط علماً لإضافته، ثم حرّك الشريط لتكبيره أو تصغيره. اضغط أي علم على الفيديو لاختياره.</p>
+      <div class="emo" id="flagGrid"></div>
+    </div>
+    <div class="pbody" data-panel="colors" hidden>
+      <div class="chips" id="filterChips"></div>
+    </div>
+    <div class="pbody" data-panel="text" hidden>
+      <div class="field"><label for="txt" data-t="txtLbl">النص على الفيديو</label>
+        <textarea id="txt" maxlength="120"></textarea></div>
+      <div class="row"><span class="lbl" data-t="color">اللون</span><div class="dots" id="dots"></div></div>
+      <p class="hint" data-t="txtHint">اسحب النص على الفيديو لتحريكه، واضغطه لتغيير حجمه.</p>
+    </div>
+    <div class="pbody" data-panel="deco" hidden>
+      <div class="row"><span class="lbl" data-t="frame">الإطار</span><div class="seg" id="frameSeg"></div></div>
+      <span class="lbl" data-t="stickers">الملصقات</span>
+      <div class="emo" id="stickGrid"></div>
+    </div>
+    <div class="pbody" data-panel="music" hidden>
+      <div class="row"><button class="gold pill sm" id="musicBtn" data-t="pickMusic">اختر ملف موسيقى</button><button class="plain" id="musicDel" data-t="remove" hidden>إزالة</button></div>
+      <p class="hint" id="musicName"></p>
+      <div class="field"><label for="musicVol"><span data-t="musicVol">صوت الموسيقى</span> <span class="val" id="musicVolV">60%</span></label>
+        <input type="range" id="musicVol" dir="ltr" min="0" max="100" value="60"></div>
+      <p class="hint" data-t="musicHint">استخدم موسيقى تملك حق نشرها، فتيك توك قد يكتم المقاطع المحمية.</p>
+      <input type="file" id="musicIn" accept="audio/*" hidden>
+    </div>
+  </section>
+</div>
+<main class="content" id="guideSec">
+  <div class="adwrap" id="ad1" hidden><span class="adlbl">إعلان · Advertisement</span></div>
+
+  <section data-lang="ar">
+    <h2>كيف تستخدم لقطة؟</h2>
+    <ol>
+      <li>اضغط <b>دمج فيديو</b> واختر مقطعاً أو أكثر من جوالك أو جهازك، بأي صيغة يفتحها متصفحك (MP4 أو MOV غالباً).</li>
+      <li>رتّب المقاطع من <b>المقاطع</b>، وقصّ بداية ونهاية كل مقطع من <b>تعديل</b>.</li>
+      <li>أضف ما تريد: <b>كتابة</b>، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
+      <li>إن كان في الفيديو شعار أو علامة لا تريدها، استخدم <b>تغطية</b> بالتمويه أو اللون واسحبها فوقها.</li>
+      <li>اضغط <b>تصدير</b> واختر الجودة. تحصل على ملف MP4 بمقاس 9:16 جاهز للرفع على تيك توك.</li>
+    </ol>
+  </section>
+  <section data-lang="en">
+    <h2>How to use Laqta</h2>
+    <ol>
+      <li>Tap <b>Merge video</b> and pick one or more clips from your phone or computer, in any format your browser opens (usually MP4 or MOV).</li>
+      <li>Reorder clips in <b>Clips</b>, and trim the start and end of each clip in <b>Edit</b>.</li>
+      <li>Add <b>Text</b>, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
+      <li>To hide a logo or watermark you do not want, use <b>Cover</b> with blur or a solid color and drag it over it.</li>
+      <li>Tap <b>Export</b> and choose the quality. You get a 9:16 MP4 file ready to upload to TikTok.</li>
+    </ol>
+  </section>
+
+  <section data-lang="ar">
+    <h2>مقاسات فيديو تيك توك الصحيحة</h2>
+    <table>
+      <tr><th>المواصفة</th><th>القيمة المناسبة</th></tr>
+      <tr><td>نسبة الأبعاد</td><td>9:16 (عمودي)</td></tr>
+      <tr><td>الدقة</td><td>1080 × 1920 بكسل، أو 720 × 1280 لملف أخف</td></tr>
+      <tr><td>الصيغة</td><td>MP4 (H.264 مع صوت AAC)</td></tr>
+      <tr><td>معدل الإطارات</td><td>30 إطاراً في الثانية</td></tr>
+    </table>
+    <p>لقطة تضبط هذه المواصفات تلقائياً. إن كان فيديوك أفقياً، اختر «ملء الإطار» ليملأ الشاشة، أو «إظهار كامل» ليظهر كله مع خلفية ضبابية.</p>
+    <h3>المناطق التي تغطيها أزرار تيك توك</h3>
+    <p>أزرار الإعجاب والتعليق على الجانب، والوصف واسم الحساب في الأسفل، تغطي جزءاً من الفيديو. فعّل «إظهار مناطق أزرار تيك توك» من «تعديل» لترى هذه المناطق، وضع نصوصك وشعارك خارجها.</p>
+  </section>
+  <section data-lang="en">
+    <h2>The right TikTok video size</h2>
+    <table>
+      <tr><th>Spec</th><th>Recommended</th></tr>
+      <tr><td>Aspect ratio</td><td>9:16 (vertical)</td></tr>
+      <tr><td>Resolution</td><td>1080 × 1920 px, or 720 × 1280 for a lighter file</td></tr>
+      <tr><td>Format</td><td>MP4 (H.264 with AAC audio)</td></tr>
+      <tr><td>Frame rate</td><td>30 frames per second</td></tr>
+    </table>
+    <p>Laqta sets these for you. If your video is horizontal, choose Fill frame to fill the screen, or Show all to keep the whole picture over a blurred background.</p>
+    <h3>Areas covered by TikTok's buttons</h3>
+    <p>The like and comment buttons on the side, and the caption and username at the bottom, cover part of your video. Turn on Show TikTok button zones in Edit to see them, and keep your text and logo outside.</p>
+  </section>
+
+  <section data-lang="ar">
+    <h2>نصائح لفيديو ينتشر على تيك توك</h2>
+    <ul>
+      <li><b>أول ثانيتين أهم شيء:</b> ابدأ بأقوى لقطة، وضع عنواناً واضحاً يشد الانتباه.</li>
+      <li><b>الكتابة على الفيديو:</b> كثيرون يشاهدون دون صوت، فاكتب الفكرة الأساسية بخط كبير.</li>
+      <li><b>القصر أفضل:</b> المقاطع بين 15 و45 ثانية تُشاهد كاملة أكثر، والمشاهدة الكاملة ترفع الانتشار.</li>
+      <li><b>الموسيقى:</b> استخدم موسيقى تملك حق نشرها، أو أضف صوتاً شائعاً من مكتبة تيك توك نفسها بعد الرفع.</li>
+      <li><b>الانتظام:</b> النشر في أوقات ثابتة يومياً أفضل من نشر كثير ثم انقطاع.</li>
+    </ul>
+  </section>
+  <section data-lang="en">
+    <h2>Tips for a TikTok video that spreads</h2>
+    <ul>
+      <li><b>The first two seconds matter most:</b> open with your strongest shot and a clear title.</li>
+      <li><b>Text on screen:</b> many people watch muted, so write the key idea in large text.</li>
+      <li><b>Shorter is better:</b> clips of 15 to 45 seconds are watched to the end more often, which helps reach.</li>
+      <li><b>Music:</b> use music you have the right to publish, or add a trending sound from TikTok's own library after uploading.</li>
+      <li><b>Consistency:</b> posting at regular times every day beats bursts followed by silence.</li>
+    </ul>
+  </section>
+
+  <div class="adwrap" id="ad2" hidden><span class="adlbl">إعلان · Advertisement</span></div>
+
+  <section data-lang="ar">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>هل لقطة مجانية؟</summary><p>نعم، مجانية بالكامل ولا تحتاج تسجيلاً. نعرض بعض الإعلانات لتغطية تكاليف الموقع.</p></details>
+    <details><summary>هل تُرفع فيديوهاتي إلى أي خادم؟</summary><p>لا. كل التعديل والتصدير يتم داخل متصفحك على جهازك، ولا تخرج فيديوهاتك منه.</p></details>
+    <details><summary>هل يوجد شعار مائي على الفيديو؟</summary><p>لا، الفيديو الناتج نظيف ومن دون أي علامة مائية.</p></details>
+    <details><summary>أي متصفح أستخدم؟</summary><p>تعمل لقطة بأفضل شكل على أحدث نسخ Chrome وSafari وEdge، على الجوال والكمبيوتر. أبقِ الصفحة مفتوحة أثناء التصدير.</p></details>
+    <details><summary>لماذا كتم تيك توك صوت الفيديو؟</summary><p>غالباً لأن الموسيقى محمية بحقوق نشر. استخدم موسيقى مسموحة، أو أضف الصوت من مكتبة تيك توك بعد الرفع.</p></details>
+  </section>
+  <section data-lang="en">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is Laqta free?</summary><p>Yes, completely free with no sign-up. We show some ads to cover the cost of running the site.</p></details>
+    <details><summary>Are my videos uploaded to a server?</summary><p>No. All editing and exporting happens inside your browser on your device; your videos never leave it.</p></details>
+    <details><summary>Is there a watermark?</summary><p>No, the exported video is clean with no watermark.</p></details>
+    <details><summary>Which browser should I use?</summary><p>Laqta works best in recent Chrome, Safari and Edge, on phone and computer. Keep the page open while exporting.</p></details>
+    <details><summary>Why did TikTok mute my video?</summary><p>Usually because the music is copyrighted. Use music you are allowed to publish, or add a sound from TikTok's library after uploading.</p></details>
+  </section>
+</main>
+<footer class="foot">
+  <span>© 2026 لقطة · Laqta</span>
+  <a href="privacy.html"><span data-lang="ar">سياسة الخصوصية</span><span data-lang="en">Privacy policy</span></a>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="card" id="setCard">
+    <h2 data-t="exTitle">تصدير لتيك توك</h2>
+    <div class="field"><label for="res" data-t="quality">الجودة</label>
+      <select id="res"><option value="720" data-t="q720">720 × 1280 — أسرع وأخف</option><option value="1080" data-t="q1080">1080 × 1920 — أعلى جودة</option></select></div>
+    <p class="hint" id="setNote"></p>
+    <div class="row"><button class="gold pill sm" id="goBtn" data-t="go">ابدأ التصدير</button><button class="plain" id="setCancel" data-t="back">رجوع</button></div>
+  </div>
+  <div class="card" id="runCard" hidden>
+    <h2 data-t="running">جارٍ التصدير</h2>
+    <progress id="prog" max="1" value="0"></progress>
+    <p class="hint" id="runLbl"></p>
+    <button class="plain" id="runCancel" data-t="cancel">إلغاء</button>
+  </div>
+  <div class="card" id="doneCard" hidden>
+    <h2 data-t="done">الفيديو جاهز</h2>
+    <video id="result" controls playsinline></video>
+    <p class="hint" id="doneNote"></p>
+    <div class="row"><button class="gold pill sm" id="saveBtn" data-t="save">حفظ الفيديو</button><button class="plain" id="doneBack" data-t="backEdit">رجوع للتعديل</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="fileIn" accept="video/*" multiple hidden>
+<video id="vid" class="hold" playsinline webkit-playsinline preload="auto"></video>
+<audio id="mus" class="hold" loop preload="auto"></audio>
+<script src="app.js"></script>
+<script src="ads.js"></script>
+</body>
+</html>
