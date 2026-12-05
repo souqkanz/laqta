@@ -95,7 +95,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  e_max:"Volume is at maximum.",saved:"Saved.",waitSave:"Wait a moment, then tap Save again.",noHost:"This app cannot save files. Open Laqta in a browser or on a computer.",
  holdSave:"If saving did not start, press and hold the video and choose Save.",
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
- assistBtn:"✨ Laqta Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
+ assistBtn:"✨ Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
  assistNote:"The assistant applies your request to the preview first, and nothing is kept until you approve. For now it understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. Everything stays on your device.",
  as_hello:"Write in Arabic how you want the video edited. I will apply it to the preview, then you choose Approve or Reject.",
  as_state:"{0} · Length {1} · Video volume {2}",as_sec:"s",
