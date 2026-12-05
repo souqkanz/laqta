@@ -17,7 +17,7 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  k_colors:"الألوان",s_nofilter:"بدون فلتر",k_text:"كتابة",s_text:"نص",k_deco:"زخرفة",s_deco:"إطار وملصق",k_music:"موسيقى",s_none:"بدون",s_added:"مضافة",
  flagDel:"حذف العلم",flagDelAll:"حذف كل الأعلام",e_noFlag:"لا يوجد علم على الفيديو.",
  flagSize:"حجم العلم",flagHint:"اضغط علماً لإضافته، ثم حرّك الشريط لتكبيره أو تصغيره. اضغط أي علم على الفيديو لاختياره.",it_flag:"علم",
- size:"الحجم",height:"الارتفاع",removeItem:"حذف العنصر",dragHint:"اسحب العنصر على الفيديو لتحريكه.",
+ size:"الحجم",height:"الارتفاع",removeItem:"حذف العنصر",dragHint:"اسحب العنصر على الفيديو لتحريكه، وكبّره أو صغّره بإصبعين أو بالدائرة الذهبية.",
  clipsHint:"المقاطع تُدمج بالترتيب من الأعلى إلى الأسفل. اضغط مقطعاً لاختياره، واستخدم الأسهم لتغيير ترتيبه.",
  noClips:"لا توجد مقاطع بعد. اضغط «دمج فيديو» لإضافة مقاطعك.",oneClip:"مقطع واحد",clipsN:"مقاطع",dur:"المدة",of:"من",
  start:"البداية",end:"النهاية",fitLbl:"المقاس داخل إطار تيك توك",fitCover:"ملء الإطار",fitContain:"إظهار كامل",
@@ -25,7 +25,7 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  pickClip:"اختر مقطعاً من «المقاطع» لقصّه.",trimOf:"قص المقطع",trimLen:"المدة بعد القص",
  coverHint:"أضف تغطية ثم اسحبها فوق الشعار أو الرسمة التي تريد إخفاءها.",coverBlur:"تمويه",coverBlack:"أسود",coverWhite:"أبيض",
  pickImg:"اختر صورة أو شعاراً",imgHint:"الصورة تظهر فوق الفيديو. اسحبها لمكانها وغيّر حجمها.",
- txtLbl:"النص على الفيديو",txtPh:"اكتب عنواناً قصيراً",color:"اللون",txtHint:"اسحب النص على الفيديو لتحريكه، واضغطه لتغيير حجمه.",
+ txtLbl:"النص على الفيديو",txtPh:"اكتب عنواناً قصيراً",color:"اللون",txtHint:"اسحب النص على الفيديو لتحريكه. لتكبيره أو تصغيره: قرّب أو باعد بين إصبعين على الفيديو، أو اسحب الدائرة الذهبية عند زاويته.",
  frame:"الإطار",stickers:"الملصقات",f_none:"بدون",f_gold:"ذهبي",f_white:"أبيض",f_black:"أسود",f_rose:"وردي",
  pickMusic:"اختر ملف موسيقى",remove:"إزالة",musicVol:"صوت الموسيقى",noMusic:"لم تُضف موسيقى. اختر ملفاً صوتياً من جهازك.",musicIs:"الموسيقى:",
  musicHint:"استخدم موسيقى تملك حق نشرها، فتيك توك قد يكتم المقاطع المحمية.",
@@ -46,6 +46,7 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
  colorPick:"لون آخر",
  fontLbl:"شكل الخط",styleLbl:"النمط",tsizeLbl:"حجم الكتابة",tsizeFine:"حجم مخصّص",
+ presetLbl:"مقترحات جاهزة",ts_bar:"شريط",ts_rainbow:"قوس قزح",
  ts_outline:"حدود",ts_box:"خلفية",ts_shadow:"ظل",ts_glow:"توهّج",ts_plain:"بدون",sz_s:"صغير",sz_m:"وسط",sz_l:"كبير",sz_xl:"كبير جداً",
  assistBtn:"✨ مساعد لقطة",assistTitle:"✨ مساعد لقطة",assistBack:"رجوع للمحرّر",assistAsk:"ماذا تريد أن تعدّل في الفيديو؟",assistSend:"إرسال",assistPh:"مثال: قص أول ٥ ثواني",
  assistNote:"المساعد ينفّذ طلبك على المعاينة أولاً، ولا يُعتمد أي تعديل إلا بعد موافقتك. يفهم حالياً أوامر القص من البداية والنهاية، صوت الفيديو والموسيقى، الفلتر، الإطار، المقاس، والكتابة. كل شيء يتم على جهازك.",
@@ -71,7 +72,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  k_colors:"Colors",s_nofilter:"No filter",k_text:"Text",s_text:"Caption",k_deco:"Decor",s_deco:"Frame & sticker",k_music:"Music",s_none:"None",s_added:"Added",
  flagDel:"Delete flag",flagDelAll:"Delete all flags",e_noFlag:"There is no flag on the video.",
  flagSize:"Flag size",flagHint:"Tap a flag to add it, then move the slider to resize it. Tap any flag on the video to select it.",it_flag:"Flag",
- size:"Size",height:"Height",removeItem:"Remove item",dragHint:"Drag the item on the video to move it.",
+ size:"Size",height:"Height",removeItem:"Remove item",dragHint:"Drag the item on the video to move it. Pinch or drag the gold dot to resize it.",
  clipsHint:"Clips are merged top to bottom. Tap a clip to select it and use the arrows to reorder.",
  noClips:"No clips yet. Tap Merge video to add yours.",oneClip:"1 clip",clipsN:"clips",dur:"Length",of:"of",
  start:"Start",end:"End",fitLbl:"Fit inside the TikTok frame",fitCover:"Fill frame",fitContain:"Show all",
@@ -79,7 +80,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  pickClip:"Select a clip in Clips to trim it.",trimOf:"Trim clip",trimLen:"Length after trim",
  coverHint:"Add a cover, then drag it over the logo or mark you want to hide.",coverBlur:"Blur",coverBlack:"Black",coverWhite:"White",
  pickImg:"Choose an image or logo",imgHint:"The image sits on top of the video. Drag it into place and resize it.",
- txtLbl:"Text on the video",txtPh:"Write a short title",color:"Color",txtHint:"Drag the text on the video to move it. Tap it to resize.",
+ txtLbl:"Text on the video",txtPh:"Write a short title",color:"Color",txtHint:"Drag the text on the video to move it. To resize it, pinch with two fingers on the video or drag the gold dot at its corner.",
  frame:"Frame",stickers:"Stickers",f_none:"None",f_gold:"Gold",f_white:"White",f_black:"Black",f_rose:"Pink",
  pickMusic:"Choose a music file",remove:"Remove",musicVol:"Music volume",noMusic:"No music added. Choose an audio file from your device.",musicIs:"Music:",
  musicHint:"Use music you have the right to publish. TikTok may mute protected tracks.",
@@ -100,6 +101,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
  colorPick:"Other color",
  fontLbl:"Font",styleLbl:"Style",tsizeLbl:"Text size",tsizeFine:"Custom size",
+ presetLbl:"Ready-made looks",ts_bar:"Bar",ts_rainbow:"Rainbow",
  ts_outline:"Outline",ts_box:"Box",ts_shadow:"Shadow",ts_glow:"Glow",ts_plain:"Plain",sz_s:"Small",sz_m:"Medium",sz_l:"Large",sz_xl:"Extra large",
  assistBtn:"✨ Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
  assistNote:"The assistant applies your request to the preview first, and nothing is kept until you approve. For now it understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. Everything stays on your device.",
@@ -129,7 +131,22 @@ const isDark=h=>{const n=parseInt(h.slice(1),16);return ((n>>16&255)*.299+(n>>8&
 const FONTS=[{id:"Tajawal",w:800,ar:"تجوال"},{id:"Cairo",w:800,ar:"القاهرة"},{id:"Amiri",w:700,ar:"أميري"},{id:"Reem Kufi",w:700,ar:"ريم كوفي"},
   {id:"Lalezar",w:400,ar:"لاليزار"},{id:"Aref Ruqaa",w:700,ar:"رقعة"},{id:"Rakkas",w:400,ar:"ركّاس"},{id:"Lemonada",w:700,ar:"ليمونادة"},
   {id:"Changa",w:700,ar:"تشانغا"},{id:"El Messiri",w:700,ar:"المسيري"}];
-const TSTYLES=["outline","box","shadow","glow","plain"];
+const TSTYLES=["outline","box","bar","shadow","glow","rainbow","plain"];
+const RAINBOW=["#ff3b30","#ff9500","#ffe100","#34c759","#32ade6","#af52de"];
+/* One-tap looks: each sets font + style + color (and size when it matters). */
+const PRESETS=[
+ {ar:"كلاسيك",en:"Classic",font:"Tajawal",st:"bar",color:"#ffffff"},
+ {ar:"عريض",en:"Bold",font:"Lalezar",st:"outline",color:"#ffffff",size:.105},
+ {ar:"ملصق",en:"Label",font:"Cairo",st:"box",color:"#ffe100"},
+ {ar:"نيون",en:"Neon",font:"Changa",st:"glow",color:"#ea5a92"},
+ {ar:"قوس قزح",en:"Rainbow",font:"Lalezar",st:"rainbow",color:"#ffffff",size:.105},
+ {ar:"أنيق",en:"Elegant",font:"Amiri",st:"shadow",color:"#f7df95"},
+ {ar:"خط يد",en:"Script",font:"Aref Ruqaa",st:"shadow",color:"#ffffff"},
+ {ar:"مرح",en:"Playful",font:"Lemonada",st:"box",color:"#ea5a92"},
+ {ar:"كوفي",en:"Kufi",font:"Reem Kufi",st:"outline",color:"#7fe3d4"},
+ {ar:"ركّاس",en:"Poster",font:"Rakkas",st:"outline",color:"#ff9500",size:.105},
+ {ar:"هادئ",en:"Soft",font:"El Messiri",st:"plain",color:"#ffffff"},
+ {ar:"ليلي",en:"Night",font:"Cairo",st:"box",color:"#111111"}];
 const TSIZES=[["s",.05],["m",.074],["l",.105],["xl",.14]];
 const fontOf=()=>FONTS.find(f=>f.id===S.font)||FONTS[0];
 const fontSpec=(f,px)=>f.w+" "+px+'px "'+f.id+'",Tajawal,Tahoma,sans-serif';
@@ -241,6 +258,11 @@ function drawText(W,H,str,x,y){
   if(st==="box"){
     each((l,cx,cy,w)=>rrect(cx-w/2-size*.28,cy-lh/2,w+size*.56,lh,size*.24));
     ctx.fillStyle=dark?"#ffffff":"#111111";
+  }else if(st==="bar"){
+    ctx.fillStyle=dark?"rgba(255,255,255,.72)":"rgba(0,0,0,.55)"; ctx.fillRect(0,y0-lh/2-size*.12,W,lines.length*lh+size*.24); ctx.fillStyle=S.color;
+  }else if(st==="rainbow"){
+    ctx.lineWidth=size*0.16; ctx.strokeStyle="rgba(0,0,0,.85)"; each((l,cx,cy)=>ctx.strokeText(l,cx,cy));
+    const g=ctx.createLinearGradient(x*W-mw/2,0,x*W+mw/2,0); RAINBOW.forEach((c,i)=>g.addColorStop(i/(RAINBOW.length-1),c)); ctx.fillStyle=g;
   }else if(st==="outline"){
     ctx.lineWidth=size*0.2; ctx.strokeStyle=dark?"rgba(255,255,255,.9)":"rgba(0,0,0,.8)"; each((l,cx,cy)=>ctx.strokeText(l,cx,cy));
   }else if(st==="shadow"){
@@ -311,13 +333,14 @@ function draw(src,vw,vh){
 function paintSel(){
   const box=$("selBox"),W=cv.width,H=cv.height;
   const b=S.pick==="text"?textBox:(S.pick?bounds(S.pick,W):null);
-  if(!b||S.exporting){box.hidden=true;return}
+  if(!b||S.exporting){box.hidden=true;$("selHandle").hidden=true;return}
+  const hd=$("selHandle");hd.hidden=false;hd.style.left=((b.x+b.w)/W*100)+"%";hd.style.top=((b.y+b.h)/H*100)+"%";
   box.hidden=false;box.style.left=(b.x/W*100)+"%";box.style.top=(b.y/H*100)+"%";box.style.width=(b.w/W*100)+"%";box.style.height=(b.h/H*100)+"%";
 }
 let lastDraw=0,lastTime="";
 function tick(now){
   if(S.fast){requestAnimationFrame(tick);return}
-  const gap=S.exporting||drag?0:S.playing?30:120;
+  const gap=S.exporting||drag||sizing?0:S.playing?30:120;
   if(now-lastDraw<gap){requestAnimationFrame(tick);return}
   lastDraw=now;
   try{draw(vid.readyState>=2?vid:null,vid.videoWidth,vid.videoHeight);paintSel()}catch(e){}
@@ -342,7 +365,7 @@ function renderItemBar(){
   const r=range(kind),v=p==="text"?S.tsize:p.size; $("itSize").value=Math.round((v-r[0])/(r[1]-r[0])*100);
   $("itHBox").hidden=kind!=="cover"; if(kind==="cover")$("itH").value=Math.round(p.h*100);
 }
-const range=k=>k==="text"?[.04,.16]:k==="emoji"?[.08,.6]:k==="img"?[.1,1]:[.08,1];
+const range=k=>k==="text"?[.04,.2]:k==="emoji"?[.08,.6]:k==="img"?[.1,1]:[.08,1];
 function hit(px,py){
   const W=cv.width; const inb=b=>b&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h;
   if(inb(textBox))return "text";
@@ -350,21 +373,45 @@ function hit(px,py){
   for(let i=S.items.length-1;i>=0;i--){if(S.items[i].kind==="cover"&&inb(bounds(S.items[i],W)))return S.items[i]}
   return null;
 }
-let drag=null;
+let drag=null, sizing=false, pinch=null, grip=null;
+const pts=new Map();
+const sizeOf=p=>p==="text"?S.tsize:p.size;
+function setSize(p,v){
+  const r=range(p==="text"?"text":p.kind); v=clamp(v,r[0],r[1]);
+  if(p==="text"){S.tsize=v;paintTextUI()}else{p.size=v;if(p.flag)syncFlag(v)}
+  renderItemBar();
+}
+const spread=()=>{const a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
 cv.addEventListener("pointerdown",e=>{
   if(S.exporting)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(pts.size===2){                       /* two fingers: resize the selected item (or the text) */
+    if(!S.pick&&S.text.trim())select("text");
+    if(S.pick){drag=null;sizing=true;pinch={p:S.pick,d0:Math.max(10,spread()),s0:sizeOf(S.pick)};e.preventDefault()}
+    return;
+  }
   const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*cv.width,py=(e.clientY-r.top)/r.height*cv.height,h=hit(px,py);
   if(!h){select(null);if(!S.clips.length)$("fileIn").click();return}
   select(h); const ox=h==="text"?S.tx:h.x, oy=h==="text"?S.ty:h.y;
-  drag={h,dx:px/cv.width-ox,dy:py/cv.height-oy}; try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  drag={h,dx:px/cv.width-ox,dy:py/cv.height-oy};
   e.preventDefault();
 });
 cv.addEventListener("pointermove",e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size>=2){setSize(pinch.p,pinch.s0*spread()/pinch.d0);return}
   if(!drag)return; const r=cv.getBoundingClientRect();
   const x=clamp((e.clientX-r.left)/r.width-drag.dx,0,1),y=clamp((e.clientY-r.top)/r.height-drag.dy,0,1);
   if(drag.h==="text"){S.tx=x;S.ty=y}else{drag.h.x=x;drag.h.y=y}
 });
-["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=null}));
+["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,e=>{pts.delete(e.pointerId);if(pts.size<2){pinch=null;sizing=!!grip}drag=null}));
+cv.addEventListener("wheel",e=>{if(!S.pick||S.exporting)return;e.preventDefault();setSize(S.pick,sizeOf(S.pick)*(e.deltaY<0?1.07:1/1.07))},{passive:false});
+/* gold dot at the corner of the selection: drag away from the center to enlarge, toward it to shrink */
+(function(){const hd=$("selHandle");
+  hd.addEventListener("pointerdown",e=>{const p=S.pick;if(!p||S.exporting)return;const b=$("selBox").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+    grip={p,cx,cy,d0:Math.max(8,Math.hypot(e.clientX-cx,e.clientY-cy)),s0:sizeOf(p)};sizing=true;try{hd.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  hd.addEventListener("pointermove",e=>{if(grip)setSize(grip.p,grip.s0*Math.hypot(e.clientX-grip.cx,e.clientY-grip.cy)/grip.d0)});
+  ["pointerup","pointercancel"].forEach(ev=>hd.addEventListener(ev,()=>{grip=null;sizing=!!pinch}));
+})();
 $("itSize").addEventListener("input",e=>{const p=S.pick;if(!p)return;const k=p==="text"?"text":p.kind,r=range(k),v=r[0]+(r[1]-r[0])*e.target.value/100;if(p==="text"){S.tsize=v;paintTextUI()}else p.size=v;if(p.flag)syncFlag(v)});
 $("flagSize").addEventListener("input",e=>{const r=range("emoji"),v=r[0]+(r[1]-r[0])*e.target.value/100;syncFlag(v);
   let p=S.pick&&S.pick.flag?S.pick:null;if(!p){for(let i=S.items.length-1;i>=0;i--){if(S.items[i].flag){p=S.items[i];break}}if(p)select(p)}
@@ -822,7 +869,26 @@ function buildFilters(){const el=$("filterChips");el.textContent="";
     b.onclick=()=>{S.filter=f.id;buildFilters();renderRails()};el.append(b)})}
 function buildFrames(){const el=$("frameSeg");el.textContent="";
   Object.keys(FRAMES).forEach(k=>{const b=mk("button",null,t("f_"+k));b.type="button";b.setAttribute("aria-pressed",k===S.frame);b.onclick=()=>{S.frame=k;buildFrames()};el.append(b)})}
+function presetCss(p){
+  const dark=isDark(p.color),f=FONTS.find(z=>z.id===p.font)||FONTS[0];
+  let c="font-family:'"+p.font+"',Tajawal,sans-serif;font-weight:"+f.w+";color:"+p.color+";";
+  if(p.st==="outline")c+="text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 2px 0 #000;";
+  else if(p.st==="box")c+="background:"+p.color+";color:"+(dark?"#fff":"#111")+";border-radius:7px;padding:0 8px;";
+  else if(p.st==="bar")c+="background:rgba(0,0,0,.55);display:block;width:100%;";
+  else if(p.st==="shadow")c+="text-shadow:0 3px 4px rgba(0,0,0,.9);";
+  else if(p.st==="glow")c+="color:#fff;text-shadow:0 0 6px "+p.color+",0 0 12px "+p.color+";";
+  else if(p.st==="rainbow")c+="background:linear-gradient(90deg,"+RAINBOW.slice().reverse().join(",")+");-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px rgba(0,0,0,.6);";
+  return c;
+}
+function applyPreset(p){
+  S.font=p.font;S.tstyle=p.st;S.color=p.color;if(p.size)S.tsize=p.size;
+  $("colorPick").value=p.color;$("dots").querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x.getAttribute("aria-label")===p.color));
+  loadFont();paintTextUI();renderItemBar();
+  if(S.text.trim())select("text");else $("txt").focus();
+}
 function buildTextUI(){
+  const pc=$("presetChips");pc.textContent="";
+  PRESETS.forEach(p=>{const b=mk("button","pchip");b.type="button";const sp=mk("span",null,lang==="ar"?p.ar:p.en);sp.style.cssText=presetCss(p);b.append(sp);b.onclick=()=>applyPreset(p);pc.append(b)});
   const fc=$("fontChips");fc.textContent="";
   FONTS.forEach(f=>{const b=mk("button","fchip",lang==="ar"?f.ar:f.id);b.type="button";b.dataset.f=f.id;b.style.fontFamily='"'+f.id+'",Tajawal,sans-serif';b.style.fontWeight=f.w;
     b.onclick=()=>{S.font=f.id;loadFont();paintTextUI()};fc.append(b)});

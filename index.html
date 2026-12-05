@@ -136,6 +136,11 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 .foot a{color:var(--gold-hi)}
 html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important}
 input[type=color]{width:56px;height:38px;padding:2px;border:2px solid var(--line);border-radius:10px;background:var(--night);cursor:pointer}
+.selhandle{position:absolute;width:24px;height:24px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold-hi);border:3px solid #12121a;box-shadow:0 0 0 2px #fff;touch-action:none;cursor:nwse-resize;z-index:2}
+.pchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.pchip{border:2px solid var(--line);border-radius:12px;min-height:58px;padding:6px 0;font-size:19px;line-height:1.3;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(135deg,#4b3f72 0%,#b9615f 45%,#2f6f95 100%)}
+.pchip:active{border-color:var(--gold)}
 .fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .fchip{border:2px solid var(--line);background:var(--night);border-radius:12px;padding:6px;min-height:50px;font-size:19px;line-height:1.2}
 .fchip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
@@ -180,6 +185,7 @@ body:not(.assist) #asReview{display:none!important}
         <canvas id="cv" width="405" height="720"></canvas>
         <div class="guide" id="guide" hidden><i class="gt"></i><i class="gb"></i><i class="gs"></i></div>
         <div class="selbox" id="selBox" hidden></div>
+        <div class="selhandle" id="selHandle" hidden></div>
       </div>
     </div>
     <nav class="rail" id="railB" aria-label="أدوات الإضافة"></nav>
@@ -258,6 +264,8 @@ body:not(.assist) #asReview{display:none!important}
     <div class="pbody" data-panel="text" hidden>
       <div class="field"><label for="txt" data-t="txtLbl">النص على الفيديو</label>
         <textarea id="txt" maxlength="120"></textarea></div>
+      <span class="lbl" data-t="presetLbl">مقترحات جاهزة</span>
+      <div class="pchips" id="presetChips"></div>
       <span class="lbl" data-t="fontLbl">شكل الخط</span>
       <div class="fchips" id="fontChips"></div>
       <div class="row"><span class="lbl" data-t="styleLbl">النمط</span><div class="seg" id="styleSeg"></div></div>
