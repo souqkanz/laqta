@@ -3,12 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لقطة</title>
-<link rel="canonical" href="https://laqta-drab.vercel.app/">
-<meta property="og:url" content="https://laqta-drab.vercel.app/">
+<title>لقطة — محرر فيديو مجاني لتيك توك</title>
 <meta name="description" content="لقطة — محرر فيديو مجاني وبسيط يجهّز فيديوهاتك لتيك توك بمقاس 9:16">
 <meta property="og:title" content="لقطة — محرر فيديو لتيك توك">
 <meta property="og:description" content="ادمج مقاطعك، أضف الموسيقى والنصوص والأعلام والفلاتر، وصدّر فيديو جاهزاً لتيك توك. مجاناً ومن المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لقطة">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:url" content="https://laqtavideo.com/">
+<meta property="og:image" content="https://laqtavideo.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://laqtavideo.com/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لقطة">
 <meta name="theme-color" content="#12121a">
 <!-- ===== Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID (and in ads.txt) ===== -->
 <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
@@ -18,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Amiri:wght@700&family=Lalezar&family=Aref+Ruqaa:wght@700&family=Rakkas&family=Lemonada:wght@700&family=Changa:wght@700&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: dark;
@@ -136,6 +148,41 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 .foot{max-width:760px;margin:0 auto;padding:18px 16px 32px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .foot a{color:var(--gold-hi)}
 html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important}
+input[type=color]{width:56px;height:38px;padding:2px;border:2px solid var(--line);border-radius:10px;background:var(--night);cursor:pointer}
+.selhandle{position:absolute;width:24px;height:24px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold-hi);border:3px solid #12121a;box-shadow:0 0 0 2px #fff;touch-action:none;cursor:nwse-resize;z-index:2}
+.pchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.pchip{border:2px solid var(--line);border-radius:12px;min-height:58px;padding:6px 0;font-size:19px;line-height:1.3;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(135deg,#4b3f72 0%,#b9615f 45%,#2f6f95 100%)}
+.pchip:active{border-color:var(--gold)}
+.fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.fchip{border:2px solid var(--line);background:var(--night);border-radius:12px;padding:6px;min-height:50px;font-size:19px;line-height:1.2}
+.fchip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
+.mid{gap:10px;align-self:stretch;justify-content:flex-start;padding-top:7px}
+.mid .stage{margin-block:auto}
+.mid #assistBtn{width:100%;max-width:330px;min-height:52px;padding:6px 8px;font-size:15.5px;border-radius:16px}
+#assistBtn{white-space:nowrap;background:var(--rose);border:2px solid #ffd0e2;color:#1d0310;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 rgba(0,0,0,.45)}
+#assistBtn:active{transform:translateY(1px);filter:brightness(.94)}
+.topacts{flex-wrap:wrap;justify-content:flex-end;grid-area:acts}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand acts lang";align-items:center}
+.top .brand{grid-area:brand}
+#langBtn{grid-area:lang;min-height:30px;padding:2px 12px;font-size:13px;border-radius:999px}
+input[type=text]{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;flex:1;min-width:0}
+body.assist .rail,body.assist #panel,body.assist #assistBtn,body.assist #exportBtn,body.assist .content{display:none!important}
+body.assist .bench{grid-template-columns:minmax(0,1fr)}
+body.assist .stage{max-width:150px}
+body.assist .transport{gap:6px 10px}
+body.assist .app{gap:8px}
+.aslog{display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow-y:auto}
+.asmsg{max-width:90%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--night);overflow-wrap:anywhere}
+.asmsg.me{align-self:flex-start;background:var(--line);font-weight:700}
+.asmsg.bot{align-self:flex-end}
+.asrev{border:2px solid var(--gold);gap:8px}
+.asrev h3{margin:0;font-size:17px;color:var(--gold-hi);font-weight:800}
+.asrev ul{margin:0;padding-inline-start:20px}
+.asrev li{font-weight:700}
+#rvOk{border:3px solid var(--rose)}
+body:not(.assist) #asReview{display:none!important}
+.aschip{border:1px solid #5a5b74;background:var(--night);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px;min-height:36px}
 .hold{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;bottom:0}
 </style>
 </head>
@@ -143,18 +190,20 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
 <div class="app">
   <header class="top">
     <div class="brand"><h1 data-t="brand">لقطة</h1><span data-t="tag">محرر فيديو</span></div>
+    <button class="gold pill" id="langBtn">English</button>
     <div class="topacts">
-      <button class="gold pill sm" id="langBtn">English</button>
       <button class="gold pill sm" id="exportBtn" data-t="export">تصدير</button>
     </div>
   </header>
   <div class="bench">
     <nav class="rail" id="railA" aria-label="أدوات المقاطع"></nav>
     <div class="mid">
+      <button class="pill sm" id="assistBtn" data-t="assistBtn">✨ مساعد لقطة</button>
       <div class="stage" id="stage">
         <canvas id="cv" width="405" height="720"></canvas>
         <div class="guide" id="guide" hidden><i class="gt"></i><i class="gb"></i><i class="gs"></i></div>
         <div class="selbox" id="selBox" hidden></div>
+        <div class="selhandle" id="selHandle" hidden></div>
       </div>
     </div>
     <nav class="rail" id="railB" aria-label="أدوات الإضافة"></nav>
@@ -165,6 +214,22 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
     <span class="vollbl" id="volLbl"></span>
     <input type="range" id="scrub" dir="ltr" min="0" max="1000" value="0" aria-label="موضع التشغيل" disabled>
   </div>
+  <section class="panel asrev" id="asReview" hidden>
+    <h3 data-t="rv_title">معاينة التعديلات — هل توافق؟</h3>
+    <ul id="asRevList"></ul>
+    <div class="row"><button class="gold pill sm" id="rvOk" data-t="rv_ok">موافق</button><button class="plain" id="rvNo" data-t="rv_no">غير موافق</button><button class="plain" id="rvReplay" data-t="rv_replay">إعادة المعاينة</button></div>
+  </section>
+  <section class="panel" id="assist" hidden>
+    <div class="phead"><h2 data-t="assistTitle">✨ مساعد لقطة</h2><button class="gold pill sm" id="assistBack" data-t="assistBack">رجوع للمحرّر</button></div>
+    <p class="hint" id="asState"></p>
+    <div class="aslog" id="asLog" aria-live="polite"></div>
+    <form class="field" id="asForm">
+      <label for="asIn" id="asAskLbl">ماذا تريد أن تعدّل في الفيديو؟</label>
+      <div class="row"><input type="text" id="asIn" autocomplete="off" maxlength="200" enterkeyhint="send"><button class="gold pill sm" type="submit" id="asSend" data-t="assistSend">إرسال</button></div>
+    </form>
+    <div class="row" id="asEx"></div>
+    <p class="hint" data-t="assistNote"></p>
+  </section>
   <section class="panel" id="panel">
     <div class="phead"><h2 id="pTitle"></h2><button class="gold pill sm" id="pClose" data-t="close">إغلاق</button></div>
     <div class="itembar" id="itemBar" hidden>
@@ -217,7 +282,17 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
     <div class="pbody" data-panel="text" hidden>
       <div class="field"><label for="txt" data-t="txtLbl">النص على الفيديو</label>
         <textarea id="txt" maxlength="120"></textarea></div>
-      <div class="row"><span class="lbl" data-t="color">اللون</span><div class="dots" id="dots"></div></div>
+      <span class="lbl" data-t="presetLbl">مقترحات جاهزة</span>
+      <div class="pchips" id="presetChips"></div>
+      <span class="lbl" data-t="fontLbl">شكل الخط</span>
+      <div class="fchips" id="fontChips"></div>
+      <div class="row"><span class="lbl" data-t="styleLbl">النمط</span><div class="seg" id="styleSeg"></div></div>
+      <div class="row"><span class="lbl" data-t="tsizeLbl">حجم الكتابة</span><div class="seg" id="sizeSeg"></div></div>
+      <div class="field"><label for="txtSize"><span data-t="tsizeFine">حجم مخصّص</span> <span class="val" id="txtSizeV"></span></label>
+        <input type="range" id="txtSize" dir="ltr" min="0" max="100" value="28"></div>
+      <span class="lbl" data-t="color">اللون</span>
+      <div class="dots" id="dots"></div>
+      <div class="row"><label class="lbl" for="colorPick" data-t="colorPick">لون آخر</label><input type="color" id="colorPick" value="#ffffff"></div>
       <p class="hint" data-t="txtHint">اسحب النص على الفيديو لتحريكه، واضغطه لتغيير حجمه.</p>
     </div>
     <div class="pbody" data-panel="deco" hidden>
@@ -243,8 +318,9 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
     <ol>
       <li>اضغط <b>دمج فيديو</b> واختر مقطعاً أو أكثر من جوالك أو جهازك، بأي صيغة يفتحها متصفحك (MP4 أو MOV غالباً).</li>
       <li>رتّب المقاطع من <b>المقاطع</b>، وقصّ بداية ونهاية كل مقطع من <b>تعديل</b>.</li>
-      <li>أضف ما تريد: <b>كتابة</b>، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
+      <li>أضف ما تريد: <b>كتابة</b> بعشرة خطوط وأحجام مختلفة، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
       <li>إن كان في الفيديو شعار أو علامة لا تريدها، استخدم <b>تغطية</b> بالتمويه أو اللون واسحبها فوقها.</li>
+      <li>تريد التعديل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> فوق الفيديو واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف». شاهد المعاينة ثم اضغط <b>موافق</b> لاعتماد التعديل.</li>
       <li>اضغط <b>تصدير</b> واختر الجودة. تحصل على ملف MP4 بمقاس 9:16 جاهز للرفع على تيك توك.</li>
     </ol>
   </section>
@@ -253,8 +329,9 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
     <ol>
       <li>Tap <b>Merge video</b> and pick one or more clips from your phone or computer, in any format your browser opens (usually MP4 or MOV).</li>
       <li>Reorder clips in <b>Clips</b>, and trim the start and end of each clip in <b>Edit</b>.</li>
-      <li>Add <b>Text</b>, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
+      <li>Add <b>Text</b> in ten fonts and several sizes, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
       <li>To hide a logo or watermark you do not want, use <b>Cover</b> with blur or a solid color and drag it over it.</li>
+      <li>Prefer typing? Tap <b>✨ Assistant</b> above the video and write your request in Arabic, then watch the preview and tap <b>Approve</b>.</li>
       <li>Tap <b>Export</b> and choose the quality. You get a 9:16 MP4 file ready to upload to TikTok.</li>
     </ol>
   </section>
@@ -289,7 +366,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
   <section data-lang="ar">
     <h2>نصائح لفيديو ينتشر على تيك توك</h2>
     <ul>
-      <li><b>أول ثانيتين أهم شيء:</b> ابدأ بأقوى لقطة، وضع عنواناً واضحاً يشد الانتباه.</li>
+      <li><b>أول ثانيتين أهم شيء:</b> ابدأ بأقوى لقطة، وضع عنواناً واضحاً يشد الانتريده.</li>
       <li><b>الكتابة على الفيديو:</b> كثيرون يشاهدون دون صوت، فاكتب الفكرة الأساسية بخط كبير.</li>
       <li><b>القصر أفضل:</b> المقاطع بين 15 و45 ثانية تُشاهد كاملة أكثر، والمشاهدة الكاملة ترفع الانتشار.</li>
       <li><b>الموسيقى:</b> استخدم موسيقى تملك حق نشرها، أو أضف صوتاً شائعاً من مكتبة تيك توك نفسها بعد الرفع.</li>
@@ -356,6 +433,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
 <input type="file" id="fileIn" accept="video/*" multiple hidden>
 <video id="vid" class="hold" playsinline webkit-playsinline preload="auto"></video>
 <audio id="mus" class="hold" loop preload="auto"></audio>
+<script src="assistant.js"></script>
 <script src="app.js"></script>
 <script src="ads.js"></script>
 </body>

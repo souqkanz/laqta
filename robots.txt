@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://laqta-drab.vercel.app/sitemap.xml
+Sitemap: https://laqtavideo.com/sitemap.xml
