@@ -146,11 +146,12 @@ body.assist .app{gap:8px}
 .asmsg{max-width:90%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--night);overflow-wrap:anywhere}
 .asmsg.me{align-self:flex-start;background:var(--line);font-weight:700}
 .asmsg.bot{align-self:flex-end}
-.asprop{border:1px dashed var(--gold);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.asprop h3{margin:0;font-size:15px;color:var(--gold-hi);font-weight:800}
-.asprop ul{margin:0;padding-inline-start:20px}
-.asprop li{font-weight:700}
-.asprop .ok{color:var(--gold-hi);font-weight:800}
+.asrev{border:2px solid var(--gold);gap:8px}
+.asrev h3{margin:0;font-size:17px;color:var(--gold-hi);font-weight:800}
+.asrev ul{margin:0;padding-inline-start:20px}
+.asrev li{font-weight:700}
+#rvOk{border:3px solid var(--rose)}
+body:not(.assist) #asReview{display:none!important}
 .aschip{border:1px solid #5a5b74;background:var(--night);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px;min-height:36px}
 .hold{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;bottom:0}
 </style>
@@ -182,12 +183,17 @@ body.assist .app{gap:8px}
     <span class="vollbl" id="volLbl"></span>
     <input type="range" id="scrub" dir="ltr" min="0" max="1000" value="0" aria-label="موضع التشغيل" disabled>
   </div>
+  <section class="panel asrev" id="asReview" hidden>
+    <h3 data-t="rv_title">معاينة التعديلات — هل توافق؟</h3>
+    <ul id="asRevList"></ul>
+    <div class="row"><button class="gold pill sm" id="rvOk" data-t="rv_ok">موافق</button><button class="plain" id="rvNo" data-t="rv_no">غير موافق</button><button class="plain" id="rvReplay" data-t="rv_replay">إعادة المعاينة</button></div>
+  </section>
   <section class="panel" id="assist" hidden>
     <div class="phead"><h2 data-t="assistTitle">✨ مساعد لقطة</h2><button class="gold pill sm" id="assistBack" data-t="assistBack">رجوع للمحرّر</button></div>
     <p class="hint" id="asState"></p>
     <div class="aslog" id="asLog" aria-live="polite"></div>
     <form class="field" id="asForm">
-      <label for="asIn" data-t="assistAsk">ماذا تريد أن تعدّل في الفيديو؟</label>
+      <label for="asIn" id="asAskLbl">ماذا تريد أن تعدّل في الفيديو؟</label>
       <div class="row"><input type="text" id="asIn" autocomplete="off" maxlength="200" enterkeyhint="send"><button class="gold pill sm" type="submit" id="asSend" data-t="assistSend">إرسال</button></div>
     </form>
     <div class="row" id="asEx"></div>
@@ -273,7 +279,7 @@ body.assist .app{gap:8px}
       <li>رتّب المقاطع من <b>المقاطع</b>، وقصّ بداية ونهاية كل مقطع من <b>تعديل</b>.</li>
       <li>أضف ما تريد: <b>كتابة</b>، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
       <li>إن كان في الفيديو شعار أو علامة لا تريدها، استخدم <b>تغطية</b> بالتمويه أو اللون واسحبها فوقها.</li>
-      <li>تريد تعدّل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> تحت الفيديو واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف»، ثم اضغط <b>تطبيق</b>.</li>
+      <li>تريد التعديل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> تحت الفيديو واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف». شاهد المعاينة ثم اضغط <b>موافق</b> لاعتماد التعديل.</li>
       <li>اضغط <b>تصدير</b> واختر الجودة. تحصل على ملف MP4 بمقاس 9:16 جاهز للرفع على تيك توك.</li>
     </ol>
   </section>
@@ -284,7 +290,7 @@ body.assist .app{gap:8px}
       <li>Reorder clips in <b>Clips</b>, and trim the start and end of each clip in <b>Edit</b>.</li>
       <li>Add <b>Text</b>, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
       <li>To hide a logo or watermark you do not want, use <b>Cover</b> with blur or a solid color and drag it over it.</li>
-      <li>Prefer typing? Tap <b>✨ Laqta Assistant</b> under the video and write your request in Arabic, then tap <b>Apply</b>.</li>
+      <li>Prefer typing? Tap <b>✨ Laqta Assistant</b> under the video and write your request in Arabic, then watch the preview and tap <b>Approve</b>.</li>
       <li>Tap <b>Export</b> and choose the quality. You get a 9:16 MP4 file ready to upload to TikTok.</li>
     </ol>
   </section>

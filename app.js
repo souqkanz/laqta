@@ -45,20 +45,21 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",
  fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
  assistBtn:"✨ مساعد لقطة",assistTitle:"✨ مساعد لقطة",assistBack:"رجوع للمحرّر",assistAsk:"ماذا تريد أن تعدّل في الفيديو؟",assistSend:"إرسال",assistPh:"مثال: قص أول ٥ ثواني",
- assistNote:"المساعد يفهم حالياً أوامر القص من البداية والنهاية، صوت الفيديو والموسيقى، الفلتر، الإطار، المقاس، والكتابة. يعرض لك التعديل أولاً ولا ينفّذه إلا بعد «تطبيق». كل شيء يتم على جهازك.",
- as_hello:"اكتب طلبك، وبعرض لك التعديل قبل ما أطبّقه.",as_prop:"التعديل المقترح",as_apply:"تطبيق",as_cancel:"إلغاء",as_applied:"تم التطبيق ✓ اضغط «رجوع للمحرّر» لتكمّل أو تصدّر.",
- as_undo:"تراجع",as_undone:"تم التراجع عن آخر تعديل.",as_cancelled:"تم الإلغاء، ما تغيّر شيء.",as_state:"{0} · المدة {1} · صوت الفيديو {2}",as_sec:"ث",
+ assistNote:"المساعد ينفّذ طلبك على المعاينة أولاً، ولا يُعتمد أي تعديل إلا بعد موافقتك. يفهم حالياً أوامر القص من البداية والنهاية، صوت الفيديو والموسيقى، الفلتر، الإطار، المقاس، والكتابة. كل شيء يتم على جهازك.",
+ as_hello:"اكتب كيف تريد تحرير الفيديو. سأنفّذ طلبك كاملاً على المعاينة، ثم تختار: «موافق» أو «غير موافق».",
+ as_state:"{0} · المدة {1} · صوت الفيديو {2}",as_sec:"ث",
+ assistAsk2:"ما التغييرات المطلوبة؟",rv_title:"معاينة التعديلات — هل توافق؟",rv_ok:"موافق",rv_no:"غير موافق",rv_replay:"إعادة المعاينة",as_done:"نفّذت طلبك على المعاينة. شاهد الفيديو ثم اختر «موافق» أو «غير موافق».",as_approved:"تم اعتماد التعديلات ✓ يمكنك طلب تعديل آخر، أو الضغط على «رجوع للمحرّر» للمتابعة أو التصدير.",as_rejected:"لم تُعتمد التعديلات، وعاد الفيديو كما كان. عدّل طلبك بالتغييرات المطلوبة ثم اضغط «إرسال» لمعاينة جديدة.",as_left:"لم تُعتمد تعديلات المعاينة، فعاد الفيديو كما كان.",
  p_trimStart:"قص أول {0} من المقطع {1}: المدة {2} ← {3}",p_trimEnd:"قص آخر {0} من المقطع {1}: المدة {2} ← {3}",
  p_keep:"إبقاء الجزء من {0} إلى {1} فقط في المقطع {2}: المدة {3} ← {4}",
  p_vol:"صوت الفيديو: {0} ← {1}",p_mute:"كتم صوت الفيديو",p_unmute:"تشغيل صوت الفيديو",p_mvol:"صوت الموسيقى: {0} ← {1}",
  p_filter:"الفلتر: {0} ← {1}",p_frame:"الإطار: {0} ← {1}",p_fit:"المقاس داخل الإطار: {0}",p_text:"الكتابة على الفيديو: «{0}»",p_notext:"حذف الكتابة من الفيديو",
- x_short:"المقطع {0} طوله {1} فقط، ما أقدر أقص منه {2}.",x_noclip:"ما في مقطع رقم {0}. عدد المقاطع {1}.",x_range:"الجزء من {0} إلى {1} خارج طول المقطع ({2}).",
- x_same:"هذا مطبّق أصلاً: {0}",x_nomusic:"ما في موسيقى مضافة. أضفها من زر «موسيقى» في المحرّر أولاً.",x_notext:"ما في كتابة على الفيديو.",
- x_whichclip:"عندك {0} مقاطع. حدّد المقطع في طلبك، مثل: «خلّ من ٣ إلى ١٠ من المقطع ٢».",
- q_trimHowS:"كم ثانية تريد أقص من البداية؟",q_trimHowE:"كم ثانية تريد أقص من النهاية؟",q_trimSide:"تريد أقص {0} من البداية ولا من النهاية؟",
- q_trimWhat:"ماذا تريد أن أقص بالضبط؟ اكتب المدة والمكان.",q_midCut:"أدوات القص الحالية تقص من البداية والنهاية فقط، وما تحذف جزءاً من الوسط. تريد أخلّي الجزء من {0} إلى {1} فقط؟",
- q_volDown:"لأي مستوى تريد أخفّف الصوت؟",q_volUp:"لأي مستوى تريد أرفع الصوت؟",q_filter:"أي فلتر تريد؟",q_frame:"أي لون تريد للإطار؟",q_text:"ماذا تريد أن أكتب على الفيديو؟ اكتبها بعد كلمة «اكتب:».",
- q_unknown:"ما فهمت هذا الطلب. جرّب واحداً من هذه الأوامر:"},
+ x_short:"طول المقطع {0} هو {1} فقط، ولا يمكن قص {2} منه.",x_noclip:"لا يوجد مقطع رقم {0}. عدد المقاطع {1}.",x_range:"الجزء من {0} إلى {1} خارج طول المقطع ({2}).",
+ x_same:"هذا مطبّق مسبقاً: {0}",x_nomusic:"لا توجد موسيقى مضافة. أضفها أولاً من زر «موسيقى» في المحرّر.",x_notext:"لا توجد كتابة على الفيديو.",
+ x_whichclip:"لديك {0} مقاطع. حدّد المقطع في طلبك، مثل: «خلّ من ٣ إلى ١٠ من المقطع ٢».",
+ q_trimHowS:"كم ثانية تريد أن أقص من البداية؟",q_trimHowE:"كم ثانية تريد أن أقص من النهاية؟",q_trimSide:"هل تريد قص {0} من البداية أم من النهاية؟",
+ q_trimWhat:"ماذا تريد أن أقص بالضبط؟ اكتب المدة والمكان.",q_midCut:"أدوات القص الحالية تقص من البداية والنهاية فقط، ولا تحذف جزءاً من الوسط. هل تريد إبقاء الجزء من {0} إلى {1} فقط؟",
+ q_volDown:"إلى أي مستوى تريد خفض الصوت؟",q_volUp:"إلى أي مستوى تريد رفع الصوت؟",q_filter:"أي فلتر تريد؟",q_frame:"أي لون تريد للإطار؟",q_text:"ماذا تريد أن أكتب على الفيديو؟ اكتبه بعد كلمة «اكتب:».",
+ q_unknown:"لم أفهم هذا الطلب. جرّب أحد هذه الأوامر:"},
 en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",close:"Close",lang:"العربية",
  vol:"Video volume",muted:"muted",
  k_add:"Merge video",s_add:"Add clips",k_clips:"Clips",s_clips:"Order",k_edit:"Edit",s_edit:"Trim & fit",
@@ -95,9 +96,10 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  holdSave:"If saving did not start, press and hold the video and choose Save.",
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
  assistBtn:"✨ Laqta Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
- assistNote:"For now the assistant understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. It shows the change first and only applies it after you tap Apply. Everything stays on your device.",
- as_hello:"Write your request in Arabic. You will see the change before it is applied.",as_prop:"Suggested change",as_apply:"Apply",as_cancel:"Cancel",as_applied:"Applied ✓ Tap Back to editor to continue or export.",
- as_undo:"Undo",as_undone:"The last change was undone.",as_cancelled:"Cancelled. Nothing changed.",as_state:"{0} · Length {1} · Video volume {2}",as_sec:"s",
+ assistNote:"The assistant applies your request to the preview first, and nothing is kept until you approve. For now it understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. Everything stays on your device.",
+ as_hello:"Write in Arabic how you want the video edited. I will apply it to the preview, then you choose Approve or Reject.",
+ as_state:"{0} · Length {1} · Video volume {2}",as_sec:"s",
+ assistAsk2:"What needs to change?",rv_title:"Preview of the changes — do you approve?",rv_ok:"Approve",rv_no:"Reject",rv_replay:"Replay preview",as_done:"Your request is applied to the preview. Watch the video, then choose Approve or Reject.",as_approved:"Changes approved ✓ Ask for another change, or tap Back to editor to continue or export.",as_rejected:"Not approved, so the video is back as it was. Edit your request with the changes you need and tap Send for a new preview.",as_left:"The previewed changes were not approved, so the video is back as it was.",
  p_trimStart:"Trim the first {0} of clip {1}: length {2} → {3}",p_trimEnd:"Trim the last {0} of clip {1}: length {2} → {3}",
  p_keep:"Keep only {0} to {1} of clip {2}: length {3} → {4}",
  p_vol:"Video volume: {0} → {1}",p_mute:"Mute the video sound",p_unmute:"Unmute the video sound",p_mvol:"Music volume: {0} → {1}",
@@ -626,7 +628,7 @@ const tf=(k,...a)=>t(k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const asSec=s=>s>=60?fmt1(s):(Math.round(s*10)/10)+" "+t("as_sec");
 const pct=v=>Math.round(v*100)+"%";
 const AS_EX=["قص أول ٥ ثواني","خفّف صوت الفيديو للنصف","قص آخر ٣ ثواني","فلتر أبيض وأسود","اكتب: عنوان الفيديو"];
-let asPending=null, asUndo=null;
+let asDraft=null;
 function asClip(it,def){
   const n=S.clips.length; let i=it.clip==null?def:it.clip===-1?n-1:it.clip-1;
   if(i<0||i>=n)return {err:tf("x_noclip",it.clip,n)};
@@ -723,37 +725,48 @@ function asMsg(who,text,sug){
   if(sug&&sug.length){const r=mk("div","row");r.style.marginTop="8px";asChips(r,sug,true);e.append(r)}
   const log=$("asLog");log.append(e);asView();return e;
 }
-function asView(){const log=$("asLog");log.scrollTop=log.scrollHeight;try{$("asForm").scrollIntoView({block:"nearest"})}catch(e){}}
-function asDrop(){if(asPending){asPending.acts.remove();asPending=null}}
-function asSubmit(text){
+function asView(){const log=$("asLog");log.scrollTop=log.scrollHeight}
+function asAskLabel(again){$("asAskLbl").textContent=t(again?"assistAsk2":"assistAsk")}
+/* Plays the edited video from the start so the user can judge the result. */
+async function asPreview(){
+  if(!S.clips.length)return; pause(); await seek(0); ensureAudio();
+  S.playing=true;paintPlay();
+  try{await vid.play();if(S.music){syncMusic(0);mus.play().catch(()=>{})}}catch(e){S.playing=false;paintPlay()}
+}
+/* Flow: request -> every step is applied to the preview (a draft) -> the user approves or rejects.
+   Approve keeps the draft. Reject restores the state from before the request and asks for the changes. */
+async function asSubmit(text){
   text=String(text||"").trim(); if(!text||S.exporting)return;
   if(!S.clips.length){toast(t("e_needClip"));return}
-  asDrop(); asMsg("me",text); $("asIn").value="";
+  if(asDraft)await asEndDraft(false);
+  asMsg("me",text); $("asIn").value="";
   const r=window.LaqtaAssist?window.LaqtaAssist.parse(text):{kind:"unknown"};
   if(r.kind!=="plan"){const q=asQuestion(r);asMsg("bot",q.msg,q.sug);return}
   if(r.intents.some(i=>/olume|mute/.test(i.type)))ensureAudio();
-  const lines=[];
-  for(const it of r.intents){const p=asPlan(it);if(!p.ok){asMsg("bot",p.msg);return}lines.push(p.line)}
-  const card=mk("div","asprop"),ul=mk("ul"),acts=mk("div","row");
-  lines.forEach(l=>ul.append(mk("li",null,l)));
-  const ok=mk("button","gold pill sm",t("as_apply")),no=mk("button","plain",t("as_cancel"));ok.type=no.type="button";
-  ok.dataset.as="apply";acts.append(ok,no);card.append(mk("h3",null,t("as_prop")),ul,acts);
-  $("asLog").append(card);asView();
-  asPending={acts};
-  no.onclick=()=>{asDrop();card.append(mk("span","hint",t("as_cancelled")))};
-  ok.onclick=async()=>{
-    if(!asPending||asPending.acts!==acts)return; asPending=null; acts.remove();
-    const snap=asSnap(); let trim=false;
-    pause();
-    for(const it of r.intents){const p=asPlan(it);if(!p.ok){await asRestore(snap);card.append(mk("span","hint",p.msg));return}p.run();trim=trim||!!p.trim}
-    if(trim)await reset();
-    asState();
-    document.querySelectorAll("[data-as=undo]").forEach(b=>b.remove());
-    const row=mk("div","row"),un=mk("button","plain",t("as_undo"));un.type="button";un.dataset.as="undo";
-    row.append(mk("span","ok",t("as_applied")),un);card.append(row);asUndo=snap;
-    un.onclick=async()=>{un.remove();await asRestore(snap);asUndo=null;asMsg("bot",t("as_undone"))};
-    asView();
-  };
+  const base=asSnap(),lines=[]; let trim=false;
+  pause();
+  for(const it of r.intents){
+    const p=asPlan(it);
+    if(!p.ok){if(lines.length)await asRestore(base);asMsg("bot",p.msg);return}
+    lines.push(p.line);p.run();trim=trim||!!p.trim;
+  }
+  if(trim)await reset();
+  asState();asAskLabel(false);
+  const ul=$("asRevList");ul.textContent="";lines.forEach(l=>ul.append(mk("li",null,l)));
+  asDraft={base,text};$("asReview").hidden=false;
+  asMsg("bot",t("as_done"));window.scrollTo(0,0);
+  asPreview();
+}
+async function asEndDraft(approved){
+  const d=asDraft; if(!d)return false; asDraft=null;$("asReview").hidden=true;pause();
+  if(!approved)await asRestore(d.base);
+  return true;
+}
+async function asApprove(){if(await asEndDraft(true)){await seek(0);asState();asAskLabel(false);asMsg("bot",t("as_approved"));asView()}}
+async function asReject(){
+  const d=asDraft; if(!(await asEndDraft(false)))return;
+  asAskLabel(true);asMsg("bot",t("as_rejected"));
+  const inp=$("asIn");inp.value=d.text;try{$("asForm").scrollIntoView({block:"center"})}catch(e){}inp.focus();
 }
 function asState(){
   const n=S.clips.length;
@@ -761,8 +774,11 @@ function asState(){
 }
 function setAssist(on){
   document.body.classList.toggle("assist",on);$("assist").hidden=!on;
-  if(on){pause();select(null);asState();if(!$("asLog").childElementCount)asMsg("bot",t("as_hello"));window.scrollTo(0,0)}
-  else{asDrop();renderClips();renderTrim();renderRails();setVolumes()}
+  if(on){pause();select(null);asState();asAskLabel(false);if(!$("asLog").childElementCount)asMsg("bot",t("as_hello"));window.scrollTo(0,0)}
+  else{
+    const done=()=>{renderClips();renderTrim();renderRails();setVolumes()};
+    if(asDraft){toast(t("as_left"));asEndDraft(false).then(done)}else{pause();done()}
+  }
 }
 function syncAssist(){
   let on=location.hash==="#assistant";
@@ -785,7 +801,7 @@ function applyLang(){
   document.title=t("brand");
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
   $("langBtn").textContent=t("lang");$("txt").placeholder=t("txtPh");
-  $("asIn").placeholder=t("assistPh");$("asEx").textContent="";asChips($("asEx"),AS_EX,false);if(!$("assist").hidden)asState();
+  $("asIn").placeholder=t("assistPh");$("asEx").textContent="";asChips($("asEx"),AS_EX,false);if(!$("assist").hidden)asState();asAskLabel(false);
   $("guideBtn").textContent=$("guide").hidden?t("guide"):t("guideOff");
   $("musicName").textContent=S.music?t("musicIs")+" "+S.music.name:t("noMusic");
   paintPlay();setVolumes();buildFilters();buildFrames();renderClips();renderTrim();renderItemBar();openPanel(S.panel);
@@ -829,6 +845,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.exportin
 
 $("assistBtn").onclick=openAssist;$("assistBack").onclick=closeAssist;
 $("asForm").addEventListener("submit",e=>{e.preventDefault();asSubmit($("asIn").value)});
+$("rvOk").onclick=asApprove;$("rvNo").onclick=asReject;$("rvReplay").onclick=asPreview;
 window.addEventListener("hashchange",syncAssist);
 
 applyLang();syncAssist();
