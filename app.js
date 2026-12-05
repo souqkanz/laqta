@@ -44,6 +44,7 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  e_max:"أعلى مستوى للصوت.",saved:"تم الحفظ.",waitSave:"انتظر لحظة ثم اضغط حفظ مرة أخرى.",noHost:"التطبيق هنا لا يحفظ الملفات. افتح لقطة في المتصفح أو على الكمبيوتر.",
  holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",
  fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
+ colorPick:"لون آخر",
  fontLbl:"شكل الخط",styleLbl:"النمط",tsizeLbl:"حجم الكتابة",tsizeFine:"حجم مخصّص",
  ts_outline:"حدود",ts_box:"خلفية",ts_shadow:"ظل",ts_glow:"توهّج",ts_plain:"بدون",sz_s:"صغير",sz_m:"وسط",sz_l:"كبير",sz_xl:"كبير جداً",
  assistBtn:"✨ مساعد لقطة",assistTitle:"✨ مساعد لقطة",assistBack:"رجوع للمحرّر",assistAsk:"ماذا تريد أن تعدّل في الفيديو؟",assistSend:"إرسال",assistPh:"مثال: قص أول ٥ ثواني",
@@ -97,6 +98,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  e_max:"Volume is at maximum.",saved:"Saved.",waitSave:"Wait a moment, then tap Save again.",noHost:"This app cannot save files. Open Laqta in a browser or on a computer.",
  holdSave:"If saving did not start, press and hold the video and choose Save.",
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
+ colorPick:"Other color",
  fontLbl:"Font",styleLbl:"Style",tsizeLbl:"Text size",tsizeFine:"Custom size",
  ts_outline:"Outline",ts_box:"Box",ts_shadow:"Shadow",ts_glow:"Glow",ts_plain:"Plain",sz_s:"Small",sz_m:"Medium",sz_l:"Large",sz_xl:"Extra large",
  assistBtn:"✨ Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
@@ -122,7 +124,8 @@ const FILTERS=[
   {id:"none", css:"none"},{id:"vivid",css:"saturate(1.45) contrast(1.12)"},{id:"warm",css:"sepia(.28) saturate(1.3) brightness(1.04)"},
   {id:"cool",css:"saturate(1.1) hue-rotate(-12deg) brightness(1.03) contrast(1.05)"},{id:"cine",css:"contrast(1.22) saturate(.82) brightness(.94)"},
   {id:"old",css:"sepia(.65) contrast(.95) brightness(1.05)"},{id:"bw",css:"grayscale(1) contrast(1.15)"}];
-const COLORS=["#ffffff","#f7df95","#ea5a92","#7fe3d4","#111111"];
+const COLORS=["#ffffff","#111111","#9aa0a6","#f7df95","#ffe100","#ff9500","#ff3b30","#ea5a92","#ff8fb8","#af52de","#5e5ce6","#0a84ff","#32ade6","#7fe3d4","#34c759","#0b6e3a","#a2734c","#7a1f2b"];
+const isDark=h=>{const n=parseInt(h.slice(1),16);return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)<95};
 const FONTS=[{id:"Tajawal",w:800,ar:"تجوال"},{id:"Cairo",w:800,ar:"القاهرة"},{id:"Amiri",w:700,ar:"أميري"},{id:"Reem Kufi",w:700,ar:"ريم كوفي"},
   {id:"Lalezar",w:400,ar:"لاليزار"},{id:"Aref Ruqaa",w:700,ar:"رقعة"},{id:"Rakkas",w:400,ar:"ركّاس"},{id:"Lemonada",w:700,ar:"ليمونادة"},
   {id:"Changa",w:700,ar:"تشانغا"},{id:"El Messiri",w:700,ar:"المسيري"}];
@@ -229,7 +232,7 @@ function wrap(text,maxW){
 function rrect(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function drawText(W,H,str,x,y){
   const s=str.trim(); if(!s){return null}
-  const size=Math.round(W*S.tsize),st=S.tstyle,dark=S.color==="#111111";
+  const size=Math.round(W*S.tsize),st=S.tstyle,dark=isDark(S.color);
   ctx.save(); ctx.font=fontSpec(fontOf(),size); ctx.textAlign="center"; ctx.textBaseline="middle";
   try{ctx.direction=lang==="ar"?"rtl":"ltr"}catch(e){}
   const lines=wrap(s,W*0.8), lh=size*1.35, y0=y*H-(lines.length-1)*lh/2, ws=lines.map(l=>ctx.measureText(l).width), mw=Math.max(0,...ws);
@@ -869,7 +872,8 @@ buildEmoji($("flagGrid"),FLAGS.map(flagChar),true);buildEmoji($("stickGrid"),STI
 $("txt").addEventListener("input",e=>{S.text=e.target.value;loadFont();if(S.text.trim())select("text");else renderItemBar()});
 $("txtSize").addEventListener("input",e=>{const r=range("text");S.tsize=r[0]+(r[1]-r[0])*e.target.value/100;paintTextUI();renderItemBar()});
 COLORS.forEach(c=>{const b=mk("button","dot");b.type="button";b.style.background=c;b.setAttribute("aria-label",c);b.setAttribute("aria-pressed",c===S.color);
-  b.onclick=()=>{S.color=c;$("dots").querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===b))};$("dots").append(b)});
+  b.onclick=()=>{S.color=c;$("colorPick").value=c;$("dots").querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===b))};$("dots").append(b)});
+$("colorPick").addEventListener("input",e=>{S.color=e.target.value;$("dots").querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x.getAttribute("aria-label")===S.color))});
 $("musicBtn").onclick=()=>$("musicIn").click();
 $("musicIn").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   if(S.music)URL.revokeObjectURL(S.music.url);
