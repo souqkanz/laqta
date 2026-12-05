@@ -44,6 +44,8 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  e_max:"أعلى مستوى للصوت.",saved:"تم الحفظ.",waitSave:"انتظر لحظة ثم اضغط حفظ مرة أخرى.",noHost:"التطبيق هنا لا يحفظ الملفات. افتح لقطة في المتصفح أو على الكمبيوتر.",
  holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",
  fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
+ fontLbl:"شكل الخط",styleLbl:"النمط",tsizeLbl:"حجم الكتابة",tsizeFine:"حجم مخصّص",
+ ts_outline:"حدود",ts_box:"خلفية",ts_shadow:"ظل",ts_glow:"توهّج",ts_plain:"بدون",sz_s:"صغير",sz_m:"وسط",sz_l:"كبير",sz_xl:"كبير جداً",
  assistBtn:"✨ مساعد لقطة",assistTitle:"✨ مساعد لقطة",assistBack:"رجوع للمحرّر",assistAsk:"ماذا تريد أن تعدّل في الفيديو؟",assistSend:"إرسال",assistPh:"مثال: قص أول ٥ ثواني",
  assistNote:"المساعد ينفّذ طلبك على المعاينة أولاً، ولا يُعتمد أي تعديل إلا بعد موافقتك. يفهم حالياً أوامر القص من البداية والنهاية، صوت الفيديو والموسيقى، الفلتر، الإطار، المقاس، والكتابة. كل شيء يتم على جهازك.",
  as_hello:"اكتب كيف تريد تحرير الفيديو. سأنفّذ طلبك كاملاً على المعاينة، ثم تختار: «موافق» أو «غير موافق».",
@@ -95,6 +97,8 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  e_max:"Volume is at maximum.",saved:"Saved.",waitSave:"Wait a moment, then tap Save again.",noHost:"This app cannot save files. Open Laqta in a browser or on a computer.",
  holdSave:"If saving did not start, press and hold the video and choose Save.",
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
+ fontLbl:"Font",styleLbl:"Style",tsizeLbl:"Text size",tsizeFine:"Custom size",
+ ts_outline:"Outline",ts_box:"Box",ts_shadow:"Shadow",ts_glow:"Glow",ts_plain:"Plain",sz_s:"Small",sz_m:"Medium",sz_l:"Large",sz_xl:"Extra large",
  assistBtn:"✨ Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
  assistNote:"The assistant applies your request to the preview first, and nothing is kept until you approve. For now it understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. Everything stays on your device.",
  as_hello:"Write in Arabic how you want the video edited. I will apply it to the preview, then you choose Approve or Reject.",
@@ -119,13 +123,21 @@ const FILTERS=[
   {id:"cool",css:"saturate(1.1) hue-rotate(-12deg) brightness(1.03) contrast(1.05)"},{id:"cine",css:"contrast(1.22) saturate(.82) brightness(.94)"},
   {id:"old",css:"sepia(.65) contrast(.95) brightness(1.05)"},{id:"bw",css:"grayscale(1) contrast(1.15)"}];
 const COLORS=["#ffffff","#f7df95","#ea5a92","#7fe3d4","#111111"];
+const FONTS=[{id:"Tajawal",w:800,ar:"تجوال"},{id:"Cairo",w:800,ar:"القاهرة"},{id:"Amiri",w:700,ar:"أميري"},{id:"Reem Kufi",w:700,ar:"ريم كوفي"},
+  {id:"Lalezar",w:400,ar:"لاليزار"},{id:"Aref Ruqaa",w:700,ar:"رقعة"},{id:"Rakkas",w:400,ar:"ركّاس"},{id:"Lemonada",w:700,ar:"ليمونادة"},
+  {id:"Changa",w:700,ar:"تشانغا"},{id:"El Messiri",w:700,ar:"المسيري"}];
+const TSTYLES=["outline","box","shadow","glow","plain"];
+const TSIZES=[["s",.05],["m",.074],["l",.105],["xl",.14]];
+const fontOf=()=>FONTS.find(f=>f.id===S.font)||FONTS[0];
+const fontSpec=(f,px)=>f.w+" "+px+'px "'+f.id+'",Tajawal,Tahoma,sans-serif';
+function loadFont(){try{document.fonts.load(fontSpec(fontOf(),40),S.text||"لقطة Aa").then(()=>{lastDraw=0}).catch(()=>{})}catch(e){}}
 const FRAMES={none:null,gold:"#e2b855",white:"#ffffff",black:"#0b0b0b",rose:"#ea5a92"};
 const FLAGS="AE SA KW QA BH OM YE IQ JO SY LB PS EG SD LY TN DZ MA MR SO DJ KM TR IR PK IN BD ID MY CN JP KR PH TH VN US CA MX BR AR GB FR DE IT ES PT NL BE CH AT SE NO DK FI IE PL GR RU UA NG ZA KE ET GH SN AU NZ".split(" ");
 const STICKERS=["⭐","❤️","🔥","😂","😍","👍","👏","🎉","✨","💯","👑","🌙","☕","🐪","🌴","📍","🎵","✅","🎬","📸"];
 const flagChar=c=>String.fromCodePoint(...[...c].map(x=>0x1F1E6+x.charCodeAt(0)-65));
 
 const S={clips:[],sel:-1,cur:-1,playing:false,switching:false,exporting:false,cancelled:false,
-  filter:"none",fit:"cover",frame:"none",text:"",tx:.5,ty:.68,tsize:.074,color:"#ffffff",
+  filter:"none",fit:"cover",frame:"none",text:"",tx:.5,ty:.68,tsize:.074,color:"#ffffff",font:"Tajawal",tstyle:"outline",
   fast:false,items:[],pick:null,flagSize:.2,music:null,musicVol:.6,origVol:1,muted:false,token:0,panel:"clips"};
 let audio=null, rec=null, chunks=[], outBlob=null, outExt="mp4", outUrl=null, dl=null, textBox=null;
 
@@ -214,16 +226,28 @@ function wrap(text,maxW){
     if(ctx.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt});out.push(line)});
   return out.filter((l,i,a)=>l||i<a.length-1).slice(0,5);
 }
+function rrect(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function drawText(W,H,str,x,y){
   const s=str.trim(); if(!s){return null}
-  const size=Math.round(W*S.tsize);
-  ctx.save(); ctx.font="800 "+size+"px Tajawal,Tahoma,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  const size=Math.round(W*S.tsize),st=S.tstyle,dark=S.color==="#111111";
+  ctx.save(); ctx.font=fontSpec(fontOf(),size); ctx.textAlign="center"; ctx.textBaseline="middle";
   try{ctx.direction=lang==="ar"?"rtl":"ltr"}catch(e){}
-  const lines=wrap(s,W*0.8), lh=size*1.35, y0=y*H-(lines.length-1)*lh/2; let mw=0;
-  ctx.lineJoin="round"; ctx.lineWidth=size*0.2; ctx.strokeStyle=S.color==="#111111"?"rgba(255,255,255,.9)":"rgba(0,0,0,.8)"; ctx.fillStyle=S.color;
-  lines.forEach((l,i)=>{mw=Math.max(mw,ctx.measureText(l).width);ctx.strokeText(l,x*W,y0+i*lh);ctx.fillText(l,x*W,y0+i*lh)});
+  const lines=wrap(s,W*0.8), lh=size*1.35, y0=y*H-(lines.length-1)*lh/2, ws=lines.map(l=>ctx.measureText(l).width), mw=Math.max(0,...ws);
+  const each=fn=>lines.forEach((l,i)=>{if(l)fn(l,x*W,y0+i*lh,ws[i])});
+  ctx.lineJoin="round"; ctx.fillStyle=S.color;
+  if(st==="box"){
+    each((l,cx,cy,w)=>rrect(cx-w/2-size*.28,cy-lh/2,w+size*.56,lh,size*.24));
+    ctx.fillStyle=dark?"#ffffff":"#111111";
+  }else if(st==="outline"){
+    ctx.lineWidth=size*0.2; ctx.strokeStyle=dark?"rgba(255,255,255,.9)":"rgba(0,0,0,.8)"; each((l,cx,cy)=>ctx.strokeText(l,cx,cy));
+  }else if(st==="shadow"){
+    ctx.shadowColor=dark?"rgba(255,255,255,.85)":"rgba(0,0,0,.85)"; ctx.shadowBlur=size*.16; ctx.shadowOffsetY=size*.09;
+  }else if(st==="glow"){
+    ctx.shadowColor=dark?"#ffffff":S.color; ctx.shadowBlur=size*.45; ctx.fillStyle=dark?"#111111":"#ffffff"; each((l,cx,cy)=>ctx.fillText(l,cx,cy));
+  }
+  each((l,cx,cy)=>ctx.fillText(l,cx,cy));
   ctx.restore();
-  return {x:x*W-mw/2-size*.2,y:y0-lh/2,w:mw+size*.4,h:lines.length*lh};
+  return {x:x*W-mw/2-size*.3,y:y0-lh/2,w:mw+size*.6,h:lines.length*lh};
 }
 function bounds(it,W){
   let w,h; if(it.kind==="emoji"){w=h=it.size*W*1.15}else if(it.kind==="img"){w=it.size*W;h=w*it.ar}else{w=it.size*W;h=it.h*W}
@@ -338,7 +362,7 @@ cv.addEventListener("pointermove",e=>{
   if(drag.h==="text"){S.tx=x;S.ty=y}else{drag.h.x=x;drag.h.y=y}
 });
 ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=null}));
-$("itSize").addEventListener("input",e=>{const p=S.pick;if(!p)return;const k=p==="text"?"text":p.kind,r=range(k),v=r[0]+(r[1]-r[0])*e.target.value/100;if(p==="text")S.tsize=v;else p.size=v;if(p.flag)syncFlag(v)});
+$("itSize").addEventListener("input",e=>{const p=S.pick;if(!p)return;const k=p==="text"?"text":p.kind,r=range(k),v=r[0]+(r[1]-r[0])*e.target.value/100;if(p==="text"){S.tsize=v;paintTextUI()}else p.size=v;if(p.flag)syncFlag(v)});
 $("flagSize").addEventListener("input",e=>{const r=range("emoji"),v=r[0]+(r[1]-r[0])*e.target.value/100;syncFlag(v);
   let p=S.pick&&S.pick.flag?S.pick:null;if(!p){for(let i=S.items.length-1;i>=0;i--){if(S.items[i].flag){p=S.items[i];break}}if(p)select(p)}
   if(p){p.size=v;renderItemBar()}});
@@ -485,7 +509,7 @@ async function startExport(){
   const mime=pickMime();if(mime===null&&!window.VideoEncoder)return;
   ensureAudio();
   const h=$("res").value==="1080";cv.width=h?1080:720;cv.height=h?1920:1280;
-  try{await document.fonts.load("800 40px Tajawal")}catch(e){}
+  try{await document.fonts.load("800 40px Tajawal");if(S.text.trim())await document.fonts.load(fontSpec(fontOf(),40),S.text)}catch(e){}
   S.cancelled=false;
   if(window.VideoEncoder){
     showCard("runCard");$("prog").value=0;$("runLbl").textContent=t("fastLbl");
@@ -690,7 +714,7 @@ function asPlan(it){
   }
   if(it.type==="text"){
     const v=String(it.value||"").slice(0,120); if(!v.trim())return no(t("q_text"));
-    return {ok:true,line:tf("p_text",v),run:()=>{S.text=v;$("txt").value=v}};
+    return {ok:true,line:tf("p_text",v),run:()=>{S.text=v;$("txt").value=v;loadFont()}};
   }
   if(it.type==="removeText"){
     if(!S.text.trim())return no(t("x_notext"));
@@ -795,6 +819,23 @@ function buildFilters(){const el=$("filterChips");el.textContent="";
     b.onclick=()=>{S.filter=f.id;buildFilters();renderRails()};el.append(b)})}
 function buildFrames(){const el=$("frameSeg");el.textContent="";
   Object.keys(FRAMES).forEach(k=>{const b=mk("button",null,t("f_"+k));b.type="button";b.setAttribute("aria-pressed",k===S.frame);b.onclick=()=>{S.frame=k;buildFrames()};el.append(b)})}
+function buildTextUI(){
+  const fc=$("fontChips");fc.textContent="";
+  FONTS.forEach(f=>{const b=mk("button","fchip",lang==="ar"?f.ar:f.id);b.type="button";b.dataset.f=f.id;b.style.fontFamily='"'+f.id+'",Tajawal,sans-serif';b.style.fontWeight=f.w;
+    b.onclick=()=>{S.font=f.id;loadFont();paintTextUI()};fc.append(b)});
+  const ss=$("styleSeg");ss.textContent="";
+  TSTYLES.forEach(k=>{const b=mk("button",null,t("ts_"+k));b.type="button";b.dataset.s=k;b.onclick=()=>{S.tstyle=k;paintTextUI()};ss.append(b)});
+  const zs=$("sizeSeg");zs.textContent="";
+  TSIZES.forEach(z=>{const b=mk("button",null,t("sz_"+z[0]));b.type="button";b.dataset.z=z[1];b.onclick=()=>{S.tsize=z[1];paintTextUI();renderItemBar()};zs.append(b)});
+  paintTextUI();
+}
+function paintTextUI(){
+  const r=range("text"),v=Math.round((S.tsize-r[0])/(r[1]-r[0])*100);
+  $("txtSize").value=v;$("txtSizeV").textContent=v+"%";
+  $("fontChips").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===S.font));
+  $("styleSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S.tstyle));
+  $("sizeSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",Math.abs(b.dataset.z-S.tsize)<.004));
+}
 function buildEmoji(el,list,flag){list.forEach(ch=>{const b=mk("button",null,ch);b.type="button";b.onclick=()=>addItem({kind:"emoji",ch,flag,size:flag?S.flagSize:.2});el.append(b)})}
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -804,7 +845,7 @@ function applyLang(){
   $("asIn").placeholder=t("assistPh");$("asEx").textContent="";asChips($("asEx"),AS_EX,false);if(!$("assist").hidden)asState();asAskLabel(false);
   $("guideBtn").textContent=$("guide").hidden?t("guide"):t("guideOff");
   $("musicName").textContent=S.music?t("musicIs")+" "+S.music.name:t("noMusic");
-  paintPlay();setVolumes();buildFilters();buildFrames();renderClips();renderTrim();renderItemBar();openPanel(S.panel);
+  paintPlay();setVolumes();buildFilters();buildFrames();buildTextUI();renderClips();renderTrim();renderItemBar();openPanel(S.panel);
 }
 
 /* ---------- wiring ---------- */
@@ -825,7 +866,8 @@ $("imgIn").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return
   img.onload=()=>addItem({kind:"img",img,url,ar:img.naturalHeight/img.naturalWidth||1,size:.35});
   img.onerror=()=>{URL.revokeObjectURL(url);toast(t("e_img"))};img.src=url};
 buildEmoji($("flagGrid"),FLAGS.map(flagChar),true);buildEmoji($("stickGrid"),STICKERS,false);
-$("txt").addEventListener("input",e=>{S.text=e.target.value;if(S.text.trim())select("text");else renderItemBar()});
+$("txt").addEventListener("input",e=>{S.text=e.target.value;loadFont();if(S.text.trim())select("text");else renderItemBar()});
+$("txtSize").addEventListener("input",e=>{const r=range("text");S.tsize=r[0]+(r[1]-r[0])*e.target.value/100;paintTextUI();renderItemBar()});
 COLORS.forEach(c=>{const b=mk("button","dot");b.type="button";b.style.background=c;b.setAttribute("aria-label",c);b.setAttribute("aria-pressed",c===S.color);
   b.onclick=()=>{S.color=c;$("dots").querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===b))};$("dots").append(b)});
 $("musicBtn").onclick=()=>$("musicIn").click();
