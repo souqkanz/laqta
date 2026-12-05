@@ -134,6 +134,24 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 .foot{max-width:760px;margin:0 auto;padding:18px 16px 32px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .foot a{color:var(--gold-hi)}
 html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important}
+.mid{gap:10px}
+#assistBtn{white-space:nowrap}
+input[type=text]{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;flex:1;min-width:0}
+body.assist .rail,body.assist #panel,body.assist #assistBtn,body.assist #exportBtn,body.assist .content{display:none!important}
+body.assist .bench{grid-template-columns:minmax(0,1fr)}
+body.assist .stage{max-width:150px}
+body.assist .transport{gap:6px 10px}
+body.assist .app{gap:8px}
+.aslog{display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow-y:auto}
+.asmsg{max-width:90%;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--night);overflow-wrap:anywhere}
+.asmsg.me{align-self:flex-start;background:var(--line);font-weight:700}
+.asmsg.bot{align-self:flex-end}
+.asprop{border:1px dashed var(--gold);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.asprop h3{margin:0;font-size:15px;color:var(--gold-hi);font-weight:800}
+.asprop ul{margin:0;padding-inline-start:20px}
+.asprop li{font-weight:700}
+.asprop .ok{color:var(--gold-hi);font-weight:800}
+.aschip{border:1px solid #5a5b74;background:var(--night);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px;min-height:36px}
 .hold{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;bottom:0}
 </style>
 </head>
@@ -154,6 +172,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
         <div class="guide" id="guide" hidden><i class="gt"></i><i class="gb"></i><i class="gs"></i></div>
         <div class="selbox" id="selBox" hidden></div>
       </div>
+      <button class="gold pill sm" id="assistBtn" data-t="assistBtn">✨ مساعد لقطة</button>
     </div>
     <nav class="rail" id="railB" aria-label="أدوات الإضافة"></nav>
   </div>
@@ -163,6 +182,17 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
     <span class="vollbl" id="volLbl"></span>
     <input type="range" id="scrub" dir="ltr" min="0" max="1000" value="0" aria-label="موضع التشغيل" disabled>
   </div>
+  <section class="panel" id="assist" hidden>
+    <div class="phead"><h2 data-t="assistTitle">✨ مساعد لقطة</h2><button class="gold pill sm" id="assistBack" data-t="assistBack">رجوع للمحرّر</button></div>
+    <p class="hint" id="asState"></p>
+    <div class="aslog" id="asLog" aria-live="polite"></div>
+    <form class="field" id="asForm">
+      <label for="asIn" data-t="assistAsk">ماذا تريد أن تعدّل في الفيديو؟</label>
+      <div class="row"><input type="text" id="asIn" autocomplete="off" maxlength="200" enterkeyhint="send"><button class="gold pill sm" type="submit" id="asSend" data-t="assistSend">إرسال</button></div>
+    </form>
+    <div class="row" id="asEx"></div>
+    <p class="hint" data-t="assistNote"></p>
+  </section>
   <section class="panel" id="panel">
     <div class="phead"><h2 id="pTitle"></h2><button class="gold pill sm" id="pClose" data-t="close">إغلاق</button></div>
     <div class="itembar" id="itemBar" hidden>
@@ -243,6 +273,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
       <li>رتّب المقاطع من <b>المقاطع</b>، وقصّ بداية ونهاية كل مقطع من <b>تعديل</b>.</li>
       <li>أضف ما تريد: <b>كتابة</b>، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
       <li>إن كان في الفيديو شعار أو علامة لا تريدها، استخدم <b>تغطية</b> بالتمويه أو اللون واسحبها فوقها.</li>
+      <li>تريد تعدّل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> تحت الفيديو واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف»، ثم اضغط <b>تطبيق</b>.</li>
       <li>اضغط <b>تصدير</b> واختر الجودة. تحصل على ملف MP4 بمقاس 9:16 جاهز للرفع على تيك توك.</li>
     </ol>
   </section>
@@ -253,6 +284,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
       <li>Reorder clips in <b>Clips</b>, and trim the start and end of each clip in <b>Edit</b>.</li>
       <li>Add <b>Text</b>, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
       <li>To hide a logo or watermark you do not want, use <b>Cover</b> with blur or a solid color and drag it over it.</li>
+      <li>Prefer typing? Tap <b>✨ Laqta Assistant</b> under the video and write your request in Arabic, then tap <b>Apply</b>.</li>
       <li>Tap <b>Export</b> and choose the quality. You get a 9:16 MP4 file ready to upload to TikTok.</li>
     </ol>
   </section>
@@ -287,7 +319,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
   <section data-lang="ar">
     <h2>نصائح لفيديو ينتشر على تيك توك</h2>
     <ul>
-      <li><b>أول ثانيتين أهم شيء:</b> ابدأ بأقوى لقطة، وضع عنواناً واضحاً يشد الانتباه.</li>
+      <li><b>أول ثانيتين أهم شيء:</b> ابدأ بأقوى لقطة، وضع عنواناً واضحاً يشد الانتريده.</li>
       <li><b>الكتابة على الفيديو:</b> كثيرون يشاهدون دون صوت، فاكتب الفكرة الأساسية بخط كبير.</li>
       <li><b>القصر أفضل:</b> المقاطع بين 15 و45 ثانية تُشاهد كاملة أكثر، والمشاهدة الكاملة ترفع الانتشار.</li>
       <li><b>الموسيقى:</b> استخدم موسيقى تملك حق نشرها، أو أضف صوتاً شائعاً من مكتبة تيك توك نفسها بعد الرفع.</li>
@@ -354,6 +386,7 @@ html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important
 <input type="file" id="fileIn" accept="video/*" multiple hidden>
 <video id="vid" class="hold" playsinline webkit-playsinline preload="auto"></video>
 <audio id="mus" class="hold" loop preload="auto"></audio>
+<script src="assistant.js"></script>
 <script src="app.js"></script>
 <script src="ads.js"></script>
 </body>

@@ -43,7 +43,22 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  e_img:"تعذّر فتح الصورة.",e_export:"تعذّر بدء التصدير في هذا المتصفح.",e_hidden:"توقف التصدير لأن الصفحة أُخفيت. أعد المحاولة واترك الصفحة مفتوحة.",
  e_max:"أعلى مستوى للصوت.",saved:"تم الحفظ.",waitSave:"انتظر لحظة ثم اضغط حفظ مرة أخرى.",noHost:"التطبيق هنا لا يحفظ الملفات. افتح لقطة في المتصفح أو على الكمبيوتر.",
  holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",
- fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود"},
+ fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
+ assistBtn:"✨ مساعد لقطة",assistTitle:"✨ مساعد لقطة",assistBack:"رجوع للمحرّر",assistAsk:"ماذا تريد أن تعدّل في الفيديو؟",assistSend:"إرسال",assistPh:"مثال: قص أول ٥ ثواني",
+ assistNote:"المساعد يفهم حالياً أوامر القص من البداية والنهاية، صوت الفيديو والموسيقى، الفلتر، الإطار، المقاس، والكتابة. يعرض لك التعديل أولاً ولا ينفّذه إلا بعد «تطبيق». كل شيء يتم على جهازك.",
+ as_hello:"اكتب طلبك، وبعرض لك التعديل قبل ما أطبّقه.",as_prop:"التعديل المقترح",as_apply:"تطبيق",as_cancel:"إلغاء",as_applied:"تم التطبيق ✓ اضغط «رجوع للمحرّر» لتكمّل أو تصدّر.",
+ as_undo:"تراجع",as_undone:"تم التراجع عن آخر تعديل.",as_cancelled:"تم الإلغاء، ما تغيّر شيء.",as_state:"{0} · المدة {1} · صوت الفيديو {2}",as_sec:"ث",
+ p_trimStart:"قص أول {0} من المقطع {1}: المدة {2} ← {3}",p_trimEnd:"قص آخر {0} من المقطع {1}: المدة {2} ← {3}",
+ p_keep:"إبقاء الجزء من {0} إلى {1} فقط في المقطع {2}: المدة {3} ← {4}",
+ p_vol:"صوت الفيديو: {0} ← {1}",p_mute:"كتم صوت الفيديو",p_unmute:"تشغيل صوت الفيديو",p_mvol:"صوت الموسيقى: {0} ← {1}",
+ p_filter:"الفلتر: {0} ← {1}",p_frame:"الإطار: {0} ← {1}",p_fit:"المقاس داخل الإطار: {0}",p_text:"الكتابة على الفيديو: «{0}»",p_notext:"حذف الكتابة من الفيديو",
+ x_short:"المقطع {0} طوله {1} فقط، ما أقدر أقص منه {2}.",x_noclip:"ما في مقطع رقم {0}. عدد المقاطع {1}.",x_range:"الجزء من {0} إلى {1} خارج طول المقطع ({2}).",
+ x_same:"هذا مطبّق أصلاً: {0}",x_nomusic:"ما في موسيقى مضافة. أضفها من زر «موسيقى» في المحرّر أولاً.",x_notext:"ما في كتابة على الفيديو.",
+ x_whichclip:"عندك {0} مقاطع. حدّد المقطع في طلبك، مثل: «خلّ من ٣ إلى ١٠ من المقطع ٢».",
+ q_trimHowS:"كم ثانية تريد أقص من البداية؟",q_trimHowE:"كم ثانية تريد أقص من النهاية؟",q_trimSide:"تريد أقص {0} من البداية ولا من النهاية؟",
+ q_trimWhat:"ماذا تريد أن أقص بالضبط؟ اكتب المدة والمكان.",q_midCut:"أدوات القص الحالية تقص من البداية والنهاية فقط، وما تحذف جزءاً من الوسط. تريد أخلّي الجزء من {0} إلى {1} فقط؟",
+ q_volDown:"لأي مستوى تريد أخفّف الصوت؟",q_volUp:"لأي مستوى تريد أرفع الصوت؟",q_filter:"أي فلتر تريد؟",q_frame:"أي لون تريد للإطار؟",q_text:"ماذا تريد أن أكتب على الفيديو؟ اكتبها بعد كلمة «اكتب:».",
+ q_unknown:"ما فهمت هذا الطلب. جرّب واحداً من هذه الأوامر:"},
 en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",close:"Close",lang:"العربية",
  vol:"Video volume",muted:"muted",
  k_add:"Merge video",s_add:"Add clips",k_clips:"Clips",s_clips:"Order",k_edit:"Edit",s_edit:"Trim & fit",
@@ -78,7 +93,22 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  e_img:"The image could not be opened.",e_export:"Export could not start in this browser.",e_hidden:"Export stopped because the page was hidden. Try again and keep the page open.",
  e_max:"Volume is at maximum.",saved:"Saved.",waitSave:"Wait a moment, then tap Save again.",noHost:"This app cannot save files. Open Laqta in a browser or on a computer.",
  holdSave:"If saving did not start, press and hold the video and choose Save.",
- fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white"}
+ fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
+ assistBtn:"✨ Laqta Assistant",assistTitle:"✨ Laqta Assistant",assistBack:"Back to editor",assistAsk:"What do you want to change in the video?",assistSend:"Send",assistPh:"e.g. قص أول ٥ ثواني",
+ assistNote:"For now the assistant understands requests written in Arabic: trimming the start or end, video and music volume, filter, frame, fit, and text. It shows the change first and only applies it after you tap Apply. Everything stays on your device.",
+ as_hello:"Write your request in Arabic. You will see the change before it is applied.",as_prop:"Suggested change",as_apply:"Apply",as_cancel:"Cancel",as_applied:"Applied ✓ Tap Back to editor to continue or export.",
+ as_undo:"Undo",as_undone:"The last change was undone.",as_cancelled:"Cancelled. Nothing changed.",as_state:"{0} · Length {1} · Video volume {2}",as_sec:"s",
+ p_trimStart:"Trim the first {0} of clip {1}: length {2} → {3}",p_trimEnd:"Trim the last {0} of clip {1}: length {2} → {3}",
+ p_keep:"Keep only {0} to {1} of clip {2}: length {3} → {4}",
+ p_vol:"Video volume: {0} → {1}",p_mute:"Mute the video sound",p_unmute:"Unmute the video sound",p_mvol:"Music volume: {0} → {1}",
+ p_filter:"Filter: {0} → {1}",p_frame:"Frame: {0} → {1}",p_fit:"Fit inside the frame: {0}",p_text:"Text on the video: “{0}”",p_notext:"Remove the text from the video",
+ x_short:"Clip {0} is only {1} long, so {2} cannot be trimmed from it.",x_noclip:"There is no clip {0}. You have {1}.",x_range:"{0} to {1} is outside the clip ({2}).",
+ x_same:"Already set: {0}",x_nomusic:"No music added. Add it with Music in the editor first.",x_notext:"There is no text on the video.",
+ x_whichclip:"You have {0} clips. Name the clip in your request, e.g. «خلّ من ٣ إلى ١٠ من المقطع ٢».",
+ q_trimHowS:"How many seconds should I trim from the start?",q_trimHowE:"How many seconds should I trim from the end?",q_trimSide:"Trim {0} from the start or from the end?",
+ q_trimWhat:"What should I trim? Give the length and where.",q_midCut:"The trim tools cut from the start and end only, not from the middle. Keep only {0} to {1}?",
+ q_volDown:"Lower the volume to what level?",q_volUp:"Raise the volume to what level?",q_filter:"Which filter?",q_frame:"Which frame color?",q_text:"What should I write on the video? Put it after «اكتب:».",
+ q_unknown:"I did not understand that. Try one of these:"}
 };
 let lang="ar"; const t=k=>L[lang][k]!=null?L[lang][k]:k;
 
@@ -589,6 +619,159 @@ async function save(){
   toast(t("holdSave"));
 }
 
+/* ---------- assistant (مساعد لقطة) ----------
+   Text request -> LaqtaAssist.parse() -> intents -> shown as a proposal -> applied with the same
+   state and helpers the editor buttons use (clip in/out, origVol, filter, frame, fit, text). */
+const tf=(k,...a)=>t(k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const asSec=s=>s>=60?fmt1(s):(Math.round(s*10)/10)+" "+t("as_sec");
+const pct=v=>Math.round(v*100)+"%";
+const AS_EX=["قص أول ٥ ثواني","خفّف صوت الفيديو للنصف","قص آخر ٣ ثواني","فلتر أبيض وأسود","اكتب: عنوان الفيديو"];
+let asPending=null, asUndo=null;
+function asClip(it,def){
+  const n=S.clips.length; let i=it.clip==null?def:it.clip===-1?n-1:it.clip-1;
+  if(i<0||i>=n)return {err:tf("x_noclip",it.clip,n)};
+  return {i,c:S.clips[i]};
+}
+function asLevel(cur,it,max){
+  const v=it.op==="set"?it.value:it.op==="mul"?cur*it.value:cur+it.value;
+  return clamp(Math.round(v*100)/100,0,max);
+}
+/* Checks one intent against the current state. Returns {ok,line,run} or {ok:false,msg}. */
+function asPlan(it){
+  const no=msg=>({ok:false,msg});
+  if(it.type==="trimStart"||it.type==="trimEnd"){
+    const r=asClip(it,it.type==="trimStart"?0:S.clips.length-1); if(r.err)return no(r.err);
+    const c=r.c,gap=Math.min(.3,c.dur),L=len(c);
+    if(L-it.sec<gap)return no(tf("x_short",r.i+1,fmt1(L),asSec(it.sec)));
+    const start=it.type==="trimStart";
+    return {ok:true,trim:true,line:tf(start?"p_trimStart":"p_trimEnd",asSec(it.sec),r.i+1,fmt1(L),fmt1(L-it.sec)),
+      run:()=>{if(start)c.in=Math.min(c.dur,c.in+it.sec);else c.out=Math.max(0,c.out-it.sec);S.sel=r.i}};
+  }
+  if(it.type==="keepRange"){
+    if(it.clip==null&&S.clips.length>1)return no(tf("x_whichclip",S.clips.length));
+    const r=asClip(it,0); if(r.err)return no(r.err);
+    const c=r.c,gap=Math.min(.3,c.dur),L=len(c);
+    const from=it.fromEnd!=null?L-it.fromEnd:it.from, to=it.fromEnd!=null?L:it.to;
+    if(from<0||to>L+.05||to-from<gap)return no(tf("x_range",fmt1(Math.max(0,from)),fmt1(to),fmt1(L)));
+    const a=c.in+from,b=Math.min(c.out,c.in+to);
+    if(a===c.in&&b===c.out)return no(tf("x_same",fmt1(L)));
+    return {ok:true,trim:true,line:tf("p_keep",fmt1(from),fmt1(Math.min(to,L)),r.i+1,fmt1(L),fmt1(b-a)),run:()=>{c.in=a;c.out=b;S.sel=r.i}};
+  }
+  if(it.type==="volume"){
+    const v=asLevel(S.origVol,it,audio?2:1),line=tf("p_vol",pct(S.origVol),pct(v));
+    if(v===S.origVol&&!S.muted)return no(tf("x_same",pct(v)));
+    return {ok:true,line,run:()=>{S.origVol=v;if(v>0)S.muted=false;setVolumes();renderRails()}};
+  }
+  if(it.type==="mute"){
+    if(S.muted===it.on)return no(tf("x_same",t(it.on?"s_off":"s_on")));
+    return {ok:true,line:t(it.on?"p_mute":"p_unmute"),run:()=>{S.muted=it.on;setVolumes();renderRails()}};
+  }
+  if(it.type==="musicVolume"){
+    if(!S.music)return no(t("x_nomusic"));
+    const v=asLevel(S.musicVol,it,1); if(v===S.musicVol)return no(tf("x_same",pct(v)));
+    return {ok:true,line:tf("p_mvol",pct(S.musicVol),pct(v)),run:()=>{S.musicVol=v;asSyncMusicVol();setVolumes()}};
+  }
+  if(it.type==="filter"){
+    if(!FILTERS.some(f=>f.id===it.id))return no(t("q_unknown"));
+    if(S.filter===it.id)return no(tf("x_same",t("fl_"+it.id)));
+    return {ok:true,line:tf("p_filter",t("fl_"+S.filter),t("fl_"+it.id)),run:()=>{S.filter=it.id;buildFilters();renderRails()}};
+  }
+  if(it.type==="frame"){
+    if(!(it.id in FRAMES))return no(t("q_unknown"));
+    if(S.frame===it.id)return no(tf("x_same",t("f_"+it.id)));
+    return {ok:true,line:tf("p_frame",t("f_"+S.frame),t("f_"+it.id)),run:()=>{S.frame=it.id;buildFrames()}};
+  }
+  if(it.type==="fit"){
+    const name=t(it.mode==="cover"?"fitCover":"fitContain");
+    if(S.fit===it.mode)return no(tf("x_same",name));
+    return {ok:true,line:tf("p_fit",name),run:()=>setFit(it.mode)};
+  }
+  if(it.type==="text"){
+    const v=String(it.value||"").slice(0,120); if(!v.trim())return no(t("q_text"));
+    return {ok:true,line:tf("p_text",v),run:()=>{S.text=v;$("txt").value=v}};
+  }
+  if(it.type==="removeText"){
+    if(!S.text.trim())return no(t("x_notext"));
+    return {ok:true,line:t("p_notext"),run:()=>{S.text="";$("txt").value="";if(S.pick==="text")S.pick=null;renderItemBar()}};
+  }
+  return no(t("q_unknown"));
+}
+function asSyncMusicVol(){const v=Math.round(S.musicVol*100);$("musicVol").value=v;$("musicVolV").textContent=v+"%"}
+function asSnap(){return {clips:S.clips.map(c=>[c,c.in,c.out]),sel:S.sel,origVol:S.origVol,muted:S.muted,musicVol:S.musicVol,filter:S.filter,fit:S.fit,frame:S.frame,text:S.text}}
+async function asRestore(s){
+  s.clips.forEach(x=>{x[0].in=x[1];x[0].out=x[2]});
+  S.sel=s.sel;S.origVol=s.origVol;S.muted=s.muted;S.musicVol=s.musicVol;S.filter=s.filter;S.frame=s.frame;S.text=s.text;$("txt").value=s.text;
+  setFit(s.fit);asSyncMusicVol();setVolumes();buildFilters();buildFrames();renderRails();await reset();asState();
+}
+function asQuestion(r){
+  const c=r.clip!=null&&r.clip>0?" من المقطع "+r.clip:"";
+  if(r.code==="trimHow")return {msg:t(r.start?"q_trimHowS":"q_trimHowE"),sug:r.start?["قص أول ٣ ثواني"+c,"قص أول ٥ ثواني"+c,"قص أول ١٠ ثواني"+c]:["قص آخر ٣ ثواني"+c,"قص آخر ٥ ثواني"+c,"قص آخر ١٠ ثواني"+c]};
+  if(r.code==="trimSide")return {msg:tf("q_trimSide",asSec(r.sec)),sug:["قص أول "+r.sec+" ثواني"+c,"قص آخر "+r.sec+" ثواني"+c]};
+  if(r.code==="trimWhat")return {msg:t("q_trimWhat"),sug:["قص أول ٥ ثواني","قص آخر ٥ ثواني"]};
+  if(r.code==="midCut")return {msg:tf("q_midCut",fmt1(r.from),fmt1(r.to)),sug:["خلّ من "+r.from+" إلى "+r.to+c]};
+  if(r.code==="vol"){const w=r.music?"صوت الموسيقى":"صوت الفيديو";
+    return r.dir==="up"?{msg:t("q_volUp"),sug:["ارفع "+w+" إلى 150%","ارفع "+w+" للضعف"]}:{msg:t("q_volDown"),sug:["خفّف "+w+" للنصف","خفّف "+w+" للربع","اكتم "+w]}}
+  if(r.code==="filter")return {msg:t("q_filter"),sug:["فلتر زاهي","فلتر دافئ","فلتر بارد","فلتر سينمائي","فلتر قديم","فلتر أبيض وأسود"]};
+  if(r.code==="frame")return {msg:t("q_frame"),sug:["إطار ذهبي","إطار أبيض","إطار أسود","إطار وردي"]};
+  if(r.code==="text")return {msg:t("q_text"),sug:[]};
+  return {msg:t("q_unknown"),sug:AS_EX};
+}
+function asChips(el,list,send){(list||[]).forEach(x=>{const b=mk("button","aschip",x);b.type="button";
+  b.onclick=()=>{if(send)asSubmit(x);else{$("asIn").value=x;$("asIn").focus()}};el.append(b)})}
+function asMsg(who,text,sug){
+  const e=mk("div","asmsg "+who,text);
+  if(sug&&sug.length){const r=mk("div","row");r.style.marginTop="8px";asChips(r,sug,true);e.append(r)}
+  const log=$("asLog");log.append(e);asView();return e;
+}
+function asView(){const log=$("asLog");log.scrollTop=log.scrollHeight;try{$("asForm").scrollIntoView({block:"nearest"})}catch(e){}}
+function asDrop(){if(asPending){asPending.acts.remove();asPending=null}}
+function asSubmit(text){
+  text=String(text||"").trim(); if(!text||S.exporting)return;
+  if(!S.clips.length){toast(t("e_needClip"));return}
+  asDrop(); asMsg("me",text); $("asIn").value="";
+  const r=window.LaqtaAssist?window.LaqtaAssist.parse(text):{kind:"unknown"};
+  if(r.kind!=="plan"){const q=asQuestion(r);asMsg("bot",q.msg,q.sug);return}
+  if(r.intents.some(i=>/olume|mute/.test(i.type)))ensureAudio();
+  const lines=[];
+  for(const it of r.intents){const p=asPlan(it);if(!p.ok){asMsg("bot",p.msg);return}lines.push(p.line)}
+  const card=mk("div","asprop"),ul=mk("ul"),acts=mk("div","row");
+  lines.forEach(l=>ul.append(mk("li",null,l)));
+  const ok=mk("button","gold pill sm",t("as_apply")),no=mk("button","plain",t("as_cancel"));ok.type=no.type="button";
+  ok.dataset.as="apply";acts.append(ok,no);card.append(mk("h3",null,t("as_prop")),ul,acts);
+  $("asLog").append(card);asView();
+  asPending={acts};
+  no.onclick=()=>{asDrop();card.append(mk("span","hint",t("as_cancelled")))};
+  ok.onclick=async()=>{
+    if(!asPending||asPending.acts!==acts)return; asPending=null; acts.remove();
+    const snap=asSnap(); let trim=false;
+    pause();
+    for(const it of r.intents){const p=asPlan(it);if(!p.ok){await asRestore(snap);card.append(mk("span","hint",p.msg));return}p.run();trim=trim||!!p.trim}
+    if(trim)await reset();
+    asState();
+    document.querySelectorAll("[data-as=undo]").forEach(b=>b.remove());
+    const row=mk("div","row"),un=mk("button","plain",t("as_undo"));un.type="button";un.dataset.as="undo";
+    row.append(mk("span","ok",t("as_applied")),un);card.append(row);asUndo=snap;
+    un.onclick=async()=>{un.remove();await asRestore(snap);asUndo=null;asMsg("bot",t("as_undone"))};
+    asView();
+  };
+}
+function asState(){
+  const n=S.clips.length;
+  $("asState").textContent=tf("as_state",n===1?t("oneClip"):n+" "+t("clipsN"),fmt1(total()),S.muted?t("muted"):pct(S.origVol));
+}
+function setAssist(on){
+  document.body.classList.toggle("assist",on);$("assist").hidden=!on;
+  if(on){pause();select(null);asState();if(!$("asLog").childElementCount)asMsg("bot",t("as_hello"));window.scrollTo(0,0)}
+  else{asDrop();renderClips();renderTrim();renderRails();setVolumes()}
+}
+function syncAssist(){
+  let on=location.hash==="#assistant";
+  if(on&&!S.clips.length){on=false;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  if(on!==document.body.classList.contains("assist"))setAssist(on);
+}
+function openAssist(){if(!S.clips.length){toast(t("e_needClip"));return}if(S.exporting)return;location.hash="assistant"}
+function closeAssist(){if(location.hash==="#assistant")history.back();else setAssist(false)}
+
 /* ---------- static builders ---------- */
 function buildFilters(){const el=$("filterChips");el.textContent="";
   FILTERS.forEach(f=>{const b=mk("button","chip");b.type="button";b.setAttribute("aria-pressed",f.id===S.filter);
@@ -602,6 +785,7 @@ function applyLang(){
   document.title=t("brand");
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
   $("langBtn").textContent=t("lang");$("txt").placeholder=t("txtPh");
+  $("asIn").placeholder=t("assistPh");$("asEx").textContent="";asChips($("asEx"),AS_EX,false);if(!$("assist").hidden)asState();
   $("guideBtn").textContent=$("guide").hidden?t("guide"):t("guideOff");
   $("musicName").textContent=S.music?t("musicIs")+" "+S.music.name:t("noMusic");
   paintPlay();setVolumes();buildFilters();buildFrames();renderClips();renderTrim();renderItemBar();openPanel(S.panel);
@@ -643,7 +827,11 @@ $("setCancel").onclick=()=>{$("sheet").hidden=true};$("runCancel").onclick=cance
 $("doneBack").onclick=()=>{$("result").pause();$("sheet").hidden=true};$("saveBtn").onclick=save;
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.exporting&&!S.fast){cancelExport();toast(t("e_hidden"))}});
 
-applyLang();
+$("assistBtn").onclick=openAssist;$("assistBack").onclick=closeAssist;
+$("asForm").addEventListener("submit",e=>{e.preventDefault();asSubmit($("asIn").value)});
+window.addEventListener("hashchange",syncAssist);
+
+applyLang();syncAssist();
 try{document.fonts.load("800 40px Tajawal")}catch(e){}
 requestAnimationFrame(tick);
 })();
