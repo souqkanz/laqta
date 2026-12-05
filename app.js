@@ -36,6 +36,8 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  exNo:"متصفحك لا يدعم تسجيل الفيديو. افتح لقطة في Chrome أو Safari حديث.",
  runLbl:"اترك الصفحة مفتوحة والشاشة مضاءة حتى ينتهي.",sizeIs:"الحجم",mb:"ميغابايت",ready:"جاهز للرفع على تيك توك.",
  webm:"إن لم يقبل تيك توك هذه الصيغة على جوالك، صدّر من Safari أو Chrome حديث لتحصل على MP4.",
+ codecWarn:"تنبيه: صُدّر هذا الملف بالتسجيل العادي وبترميز قد لا يقبله تيك توك. إن رُفض عند الرفع، أعد التصدير والإنترنت متصل ليعمل التصدير السريع، أو صدّر من Safari أو من Chrome حديث.",
+ pageTitle:"لقطة — محرر فيديو مجاني لتيك توك",
  sample:"مثال توضيحي",sampleTitle:"اكتب عنوانك هنا",
  it_text:"النص",it_emoji:"ملصق",it_img:"صورة",it_cover:"تغطية",
  e_needClip:"أضف مقطعاً أولاً من «دمج فيديو».",e_selClip:"اختر مقطعاً من «المقاطع» أولاً.",e_open:"متصفحك لا يستطيع فتح هذا الملف. جرّب MP4 أو MOV.",
@@ -91,6 +93,8 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  exNo:"Your browser cannot record video. Open Laqta in a recent Chrome or Safari.",
  runLbl:"Keep this page open and the screen on until it finishes.",sizeIs:"Size",mb:"MB",ready:"Ready to upload to TikTok.",
  webm:"If TikTok rejects this format on your phone, export from Safari or a recent Chrome to get MP4.",
+ codecWarn:"Note: this file was made by normal recording, in a codec TikTok may not accept. If the upload is rejected, export again while online so fast export can run, or export from Safari or a recent Chrome.",
+ pageTitle:"Laqta — free video editor for TikTok",
  sample:"Sample preview",sampleTitle:"Your title here",
  it_text:"Text",it_emoji:"Sticker",it_img:"Image",it_cover:"Cover",
  e_needClip:"Add a clip first with Merge video.",e_selClip:"Select a clip in Clips first.",e_open:"Your browser cannot open this file. Try MP4 or MOV.",
@@ -159,7 +163,7 @@ const flagChar=c=>String.fromCodePoint(...[...c].map(x=>0x1F1E6+x.charCodeAt(0)-
 const S={clips:[],sel:-1,cur:-1,playing:false,switching:false,exporting:false,cancelled:false,
   filter:"none",fit:"cover",frame:"none",text:"",tx:.5,ty:.68,tsize:.074,color:"#ffffff",font:"Tajawal",tstyle:"outline",
   fast:false,items:[],pick:null,flagSize:.2,music:null,musicVol:.6,origVol:1,muted:false,token:0,panel:"clips"};
-let audio=null, rec=null, chunks=[], outBlob=null, outExt="mp4", outUrl=null, dl=null, textBox=null;
+let audio=null, rec=null, chunks=[], outBlob=null, outExt="mp4", outOdd=false, outUrl=null, dl=null, textBox=null;
 
 /* ---------- helpers ---------- */
 const fmt=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+String(x).padStart(2,"0")};
@@ -544,9 +548,18 @@ function openPanel(id){
 /* ---------- export ---------- */
 function pickMime(){
   if(!window.MediaRecorder||!cv.captureStream)return null;
-  const c=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  /* H.264 + AAC first (what TikTok expects), then H.264 with Opus audio, then whatever MP4 the browser makes, then WebM. */
+  const c=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4;codecs=avc1.4D401E,mp4a.40.2","video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4;codecs=avc1,mp4a",
+    "video/mp4;codecs=avc1,opus","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
   for(const m of c){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}
   return "";
+}
+/* true when a recorded MP4 is not the H.264 + AAC file TikTok expects */
+function oddMp4(m){
+  m=(m||"").toLowerCase(); if(m.indexOf("mp4")<0)return false;
+  if(/avc1|h264/.test(m))return !/mp4a|aac/.test(m);
+  if(/vp0?9|vp8|av01|opus/.test(m))return true;
+  try{return MediaRecorder.isTypeSupported("video/mp4;codecs=vp9")}catch(e){return false}   /* plain MP4: Chrome records VP9, Safari H.264 */
 }
 function showCard(id){["setCard","runCard","doneCard"].forEach(k=>$(k).hidden=k!==id);$("sheet").hidden=false}
 function openExport(){
@@ -564,7 +577,7 @@ async function startExport(){
   if(window.VideoEncoder){
     showCard("runCard");$("prog").value=0;$("runLbl").textContent=t("fastLbl");
     S.fast=true;S.exporting=true;$("selBox").hidden=true;
-    try{const blob=await fastExport(h);S.fast=false;S.exporting=false;if(S.cancelled){previewSize();return}outExt="mp4";finishBlob(blob);return}
+    try{const blob=await fastExport(h);S.fast=false;S.exporting=false;if(S.cancelled){previewSize();return}outExt="mp4";outOdd=false;finishBlob(blob);return}
     catch(e){S.fast=false;S.exporting=false;if(S.cancelled){previewSize();return}try{console.warn("[laqta] fast export failed",e)}catch(_){}
       if(mime===null){toast(t("e_export"));$("sheet").hidden=true;previewSize();return}
       toast(t("e_fast"))}
@@ -577,6 +590,7 @@ async function startExport(){
     rec=new MediaRecorder(stream,opt);
   }catch(e){toast(t("e_export"));$("sheet").hidden=true;previewSize();return}
   outExt=(rec.mimeType||mime||"").indexOf("mp4")>=0?"mp4":"webm";
+  outOdd=outExt==="mp4"&&oddMp4(/codecs/.test(rec.mimeType||"")?rec.mimeType:mime);
   chunks=[];S.cancelled=false;
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   rec.onstop=()=>{
@@ -595,7 +609,7 @@ function previewSize(){cv.width=405;cv.height=720;lastDraw=0}
 function finishBlob(blob){
   previewSize();
   outBlob=blob;if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(outBlob);$("result").src=outUrl;
-  $("doneNote").textContent=t("sizeIs")+" "+(outBlob.size/1048576).toFixed(1)+" "+t("mb")+" · "+outExt.toUpperCase()+". "+(outExt==="webm"?t("webm"):t("ready"));
+  $("doneNote").textContent=t("sizeIs")+" "+(outBlob.size/1048576).toFixed(1)+" "+t("mb")+" · "+outExt.toUpperCase()+". "+(outExt==="webm"?t("webm"):outOdd?t("codecWarn"):t("ready"));
   showCard("doneCard");
 }
 /* Fast path: decode the source files directly, draw each frame, encode H.264 + AAC into MP4.
@@ -908,7 +922,7 @@ function paintTextUI(){
 function buildEmoji(el,list,flag){list.forEach(ch=>{const b=mk("button",null,ch);b.type="button";b.onclick=()=>addItem({kind:"emoji",ch,flag,size:flag?S.flagSize:.2});el.append(b)})}
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.title=t("brand");
+  document.title=t("pageTitle");
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
   $("langBtn").textContent=t("lang");$("txt").placeholder=t("txtPh");
   $("asIn").placeholder=t("assistPh");$("asEx").textContent="";asChips($("asEx"),AS_EX,false);if(!$("assist").hidden)asState();asAskLabel(false);
