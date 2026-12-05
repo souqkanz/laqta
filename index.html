@@ -147,7 +147,11 @@ input[type=color]{width:56px;height:38px;padding:2px;border:2px solid var(--line
 .mid{gap:10px}
 #assistBtn{white-space:nowrap;background:var(--rose);border:2px solid #ffd0e2;color:#1d0310;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 rgba(0,0,0,.45)}
 #assistBtn:active{transform:translateY(1px);filter:brightness(.94)}
-.topacts{flex-wrap:wrap;justify-content:flex-end}
+.topacts{flex-wrap:wrap;justify-content:flex-end;grid-area:acts}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "acts acts";align-items:center}
+.top .brand{grid-area:brand}
+#langBtn{grid-area:lang;min-height:30px;padding:2px 12px;font-size:13px;border-radius:999px}
+@media (min-width:600px){.top{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand acts lang"}}
 input[type=text]{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;flex:1;min-width:0}
 body.assist .rail,body.assist #panel,body.assist #assistBtn,body.assist #exportBtn,body.assist .content{display:none!important}
 body.assist .bench{grid-template-columns:minmax(0,1fr)}
@@ -172,9 +176,9 @@ body:not(.assist) #asReview{display:none!important}
 <div class="app">
   <header class="top">
     <div class="brand"><h1 data-t="brand">لقطة</h1><span data-t="tag">محرر فيديو</span></div>
+    <button class="gold pill" id="langBtn">English</button>
     <div class="topacts">
       <button class="pill sm" id="assistBtn" data-t="assistBtn">✨ مساعد لقطة</button>
-      <button class="gold pill sm" id="langBtn">English</button>
       <button class="gold pill sm" id="exportBtn" data-t="export">تصدير</button>
     </div>
   </header>
