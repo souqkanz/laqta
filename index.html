@@ -144,14 +144,15 @@ input[type=color]{width:56px;height:38px;padding:2px;border:2px solid var(--line
 .fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .fchip{border:2px solid var(--line);background:var(--night);border-radius:12px;padding:6px;min-height:50px;font-size:19px;line-height:1.2}
 .fchip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
-.mid{gap:10px}
+.mid{gap:10px;align-self:stretch;justify-content:flex-start;padding-top:7px}
+.mid .stage{margin-block:auto}
+.mid #assistBtn{width:100%;max-width:330px;min-height:52px;padding:6px 8px;font-size:15.5px;border-radius:16px}
 #assistBtn{white-space:nowrap;background:var(--rose);border:2px solid #ffd0e2;color:#1d0310;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 rgba(0,0,0,.45)}
 #assistBtn:active{transform:translateY(1px);filter:brightness(.94)}
 .topacts{flex-wrap:wrap;justify-content:flex-end;grid-area:acts}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "acts acts";align-items:center}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand acts lang";align-items:center}
 .top .brand{grid-area:brand}
 #langBtn{grid-area:lang;min-height:30px;padding:2px 12px;font-size:13px;border-radius:999px}
-@media (min-width:600px){.top{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand acts lang"}}
 input[type=text]{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;flex:1;min-width:0}
 body.assist .rail,body.assist #panel,body.assist #assistBtn,body.assist #exportBtn,body.assist .content{display:none!important}
 body.assist .bench{grid-template-columns:minmax(0,1fr)}
@@ -178,13 +179,13 @@ body:not(.assist) #asReview{display:none!important}
     <div class="brand"><h1 data-t="brand">لقطة</h1><span data-t="tag">محرر فيديو</span></div>
     <button class="gold pill" id="langBtn">English</button>
     <div class="topacts">
-      <button class="pill sm" id="assistBtn" data-t="assistBtn">✨ مساعد لقطة</button>
       <button class="gold pill sm" id="exportBtn" data-t="export">تصدير</button>
     </div>
   </header>
   <div class="bench">
     <nav class="rail" id="railA" aria-label="أدوات المقاطع"></nav>
     <div class="mid">
+      <button class="pill sm" id="assistBtn" data-t="assistBtn">✨ مساعد لقطة</button>
       <div class="stage" id="stage">
         <canvas id="cv" width="405" height="720"></canvas>
         <div class="guide" id="guide" hidden><i class="gt"></i><i class="gb"></i><i class="gs"></i></div>
@@ -306,7 +307,7 @@ body:not(.assist) #asReview{display:none!important}
       <li>رتّب المقاطع من <b>المقاطع</b>، وقصّ بداية ونهاية كل مقطع من <b>تعديل</b>.</li>
       <li>أضف ما تريد: <b>كتابة</b> بعشرة خطوط وأحجام مختلفة، <b>أعلام</b> الدول، <b>ملصقات</b> وإطار، <b>صورة</b> أو شعارك، <b>فلتر ألوان</b>، أو <b>موسيقى</b>. اسحب أي عنصر على الفيديو لتحريكه.</li>
       <li>إن كان في الفيديو شعار أو علامة لا تريدها، استخدم <b>تغطية</b> بالتمويه أو اللون واسحبها فوقها.</li>
-      <li>تريد التعديل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> في أعلى الصفحة واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف». شاهد المعاينة ثم اضغط <b>موافق</b> لاعتماد التعديل.</li>
+      <li>تريد التعديل بالكتابة؟ اضغط <b>✨ مساعد لقطة</b> فوق الفيديو واكتب طلبك، مثل «قص أول ٥ ثواني» أو «خفّف صوت الفيديو للنصف». شاهد المعاينة ثم اضغط <b>موافق</b> لاعتماد التعديل.</li>
       <li>اضغط <b>تصدير</b> واختر الجودة. تحصل على ملف MP4 بمقاس 9:16 جاهز للرفع على تيك توك.</li>
     </ol>
   </section>
@@ -317,7 +318,7 @@ body:not(.assist) #asReview{display:none!important}
       <li>Reorder clips in <b>Clips</b>, and trim the start and end of each clip in <b>Edit</b>.</li>
       <li>Add <b>Text</b> in ten fonts and several sizes, country <b>Flags</b>, <b>Stickers</b> and a frame, an <b>Image</b> or your logo, a <b>Color</b> filter, or <b>Music</b>. Drag any item on the video to move it.</li>
       <li>To hide a logo or watermark you do not want, use <b>Cover</b> with blur or a solid color and drag it over it.</li>
-      <li>Prefer typing? Tap <b>✨ Assistant</b> at the top of the page and write your request in Arabic, then watch the preview and tap <b>Approve</b>.</li>
+      <li>Prefer typing? Tap <b>✨ Assistant</b> above the video and write your request in Arabic, then watch the preview and tap <b>Approve</b>.</li>
       <li>Tap <b>Export</b> and choose the quality. You get a 9:16 MP4 file ready to upload to TikTok.</li>
     </ol>
   </section>
