@@ -146,6 +146,7 @@ progress{width:100%;height:10px;accent-color:var(--gold)}
 .content summary{cursor:pointer;font-weight:800}
 .content table{border-collapse:collapse;width:100%;font-size:14.5px}
 .content td,.content th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start}
+.promovid{display:block;width:100%;max-width:320px;height:auto;margin:10px auto 0;border-radius:18px;border:2px solid var(--gold-hi);background:#000}
 .foot{max-width:760px;margin:0 auto;padding:18px 16px 32px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 .foot a{color:var(--gold-hi)}
 html[lang=ar] [data-lang=en],html[lang=en] [data-lang=ar]{display:none!important}
@@ -313,6 +314,13 @@ body:not(.assist) #asReview{display:none!important}
 </div>
 <main class="content" id="guideSec">
   <div class="adwrap" id="ad1" hidden><span class="adlbl">إعلان · Advertisement</span></div>
+
+  <section data-lang="ar">
+    <h2>شاهد لقطة في ٢٦ ثانية</h2>
+    <video class="promovid" controls playsinline preload="none" poster="laqta-ad.jpg" width="720" height="1280">
+      <source src="laqta-ad.mp4" type="video/mp4">
+    </video>
+  </section>
 
   <section data-lang="ar">
     <h2>كيف تستخدم لقطة؟</h2>
