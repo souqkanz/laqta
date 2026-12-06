@@ -3,10 +3,12 @@
   var m=document.querySelector('meta[name="google-adsense-account"]');
   var client=m&&m.content||"";
   if(!/^ca-pub-\d{10,}$/.test(client))return;           // placeholder still there -> no ads
-  var s=document.createElement("script");
-  s.async=true;s.crossOrigin="anonymous";
-  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
-  document.head.appendChild(s);
+  if(!document.querySelector('script[src*="adsbygoogle.js"]')){   // skip if the tag is already in <head>
+    var s=document.createElement("script");
+    s.async=true;s.crossOrigin="anonymous";
+    s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
+    document.head.appendChild(s);
+  }
   var slotMeta=document.querySelector('meta[name="laqta-ad-slot"]');
   var slot=slotMeta&&slotMeta.content||"";
   if(!/^\d+$/.test(slot))return;                         // no manual unit -> Auto ads only
