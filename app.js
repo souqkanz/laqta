@@ -44,7 +44,7 @@ ar:{brand:"لقطة",tag:"محرر فيديو",export:"تصدير",play:"تشغ�
  e_some:"تعذّر فتح بعض الملفات. جرّب MP4 أو MOV.",e_play:"تعذّر التشغيل. اضغط تشغيل مرة أخرى.",e_audio:"متصفحك لا يستطيع تشغيل هذا الملف الصوتي.",
  e_img:"تعذّر فتح الصورة.",e_export:"تعذّر بدء التصدير في هذا المتصفح.",e_hidden:"توقف التصدير لأن الصفحة أُخفيت. أعد المحاولة واترك الصفحة مفتوحة.",
  e_max:"أعلى مستوى للصوت.",saved:"تم الحفظ.",waitSave:"انتظر لحظة ثم اضغط حفظ مرة أخرى.",noHost:"التطبيق هنا لا يحفظ الملفات. افتح لقطة في المتصفح أو على الكمبيوتر.",
- holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",
+ holdSave:"إن لم يبدأ الحفظ، اضغط مطولاً على الفيديو واختر حفظ.",igShare:"مشاركة على إنستغرام",igTip:"حُفظ الفيديو. افتح إنستغرام وارفعه كـ«ريلز».",
  fl_none:"أصلي",fl_vivid:"زاهي",fl_warm:"دافئ",fl_cool:"بارد",fl_cine:"سينمائي",fl_old:"قديم",fl_bw:"أبيض وأسود",
  colorPick:"لون آخر",
  fontLbl:"شكل الخط",styleLbl:"النمط",tsizeLbl:"حجم الكتابة",tsizeFine:"حجم مخصّص",
@@ -101,7 +101,7 @@ en:{brand:"Laqta",tag:"Video editor",export:"Export",play:"Play",pause:"Pause",c
  e_some:"Some files could not be opened. Try MP4 or MOV.",e_play:"Playback failed. Tap Play again.",e_audio:"Your browser cannot play this audio file.",
  e_img:"The image could not be opened.",e_export:"Export could not start in this browser.",e_hidden:"Export stopped because the page was hidden. Try again and keep the page open.",
  e_max:"Volume is at maximum.",saved:"Saved.",waitSave:"Wait a moment, then tap Save again.",noHost:"This app cannot save files. Open Laqta in a browser or on a computer.",
- holdSave:"If saving did not start, press and hold the video and choose Save.",
+ holdSave:"If saving did not start, press and hold the video and choose Save.",igShare:"Share to Instagram",igTip:"Video saved. Open Instagram and upload it as a Reel.",
  fl_none:"Original",fl_vivid:"Vivid",fl_warm:"Warm",fl_cool:"Cool",fl_cine:"Cinematic",fl_old:"Vintage",fl_bw:"Black & white",
  colorPick:"Other color",
  fontLbl:"Font",styleLbl:"Style",tsizeLbl:"Text size",tsizeFine:"Custom size",
@@ -700,13 +700,13 @@ async function fastExport(hi){
 }
 function finishExport(){S.exporting=false;setTimeout(()=>{try{if(rec&&rec.state!=="inactive")rec.stop()}catch(e){}},200)}
 function cancelExport(){S.cancelled=true;S.exporting=false;pause();try{if(rec&&rec.state!=="inactive")rec.stop()}catch(e){} $("sheet").hidden=true;if(!S.fast)previewSize()}
-async function save(){
-  if(!outBlob)return;const name="laqta-tiktok."+outExt;
+async function save(ig){
+  ig=ig===true;if(!outBlob)return;const name=(ig?"laqta-reel.":"laqta-tiktok.")+outExt;
   if(navigator.canShare&&/iPhone|iPad|Android/i.test(navigator.userAgent)){
     try{const f=new File([outBlob],name,{type:outBlob.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}
   }
   try{const a=document.createElement("a");a.href=outUrl;a.download=name;document.body.append(a);a.click();a.remove()}catch(e){}
-  toast(t("holdSave"));
+  toast(t(ig?"igTip":"holdSave"));
 }
 
 /* ---------- assistant (مساعد لقطة) ----------
@@ -966,7 +966,7 @@ $("musicDel").onclick=removeMusic;
 $("musicVol").addEventListener("input",e=>{S.musicVol=e.target.value/100;$("musicVolV").textContent=e.target.value+"%";setVolumes()});
 $("exportBtn").onclick=openExport;$("goBtn").onclick=startExport;
 $("setCancel").onclick=()=>{$("sheet").hidden=true};$("runCancel").onclick=cancelExport;
-$("doneBack").onclick=()=>{$("result").pause();$("sheet").hidden=true};$("saveBtn").onclick=save;
+$("doneBack").onclick=()=>{$("result").pause();$("sheet").hidden=true};$("saveBtn").onclick=()=>save();$("igBtn").onclick=()=>save(true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.exporting&&!S.fast){cancelExport();toast(t("e_hidden"))}});
 
 $("assistBtn").onclick=openAssist;$("assistBack").onclick=closeAssist;
