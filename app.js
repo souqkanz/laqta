@@ -533,11 +533,20 @@ function renderRails(){
       const b=mk("button","key gold");b.type="button";b.dataset.k=d.id;
       const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.innerHTML=IC[d.id];
       b.append(svg,mk("b",null,t("k_"+d.id)),mk("small",null,d.sub()));
-      if(PANELS.indexOf(d.id)>=0){b.setAttribute("aria-pressed",S.panel===d.id);b.onclick=()=>openPanel(S.panel===d.id?null:d.id)}
+      if(PANELS.indexOf(d.id)>=0){b.setAttribute("aria-pressed",S.panel===d.id);b.onclick=()=>railOpen(d.id)}
       else b.onclick=d.act;
       el.append(b);
     });
   });
+}
+/* A rail key was pressed. The panel sits under the video, so on a short screen it can open out of sight:
+   bring it into view, and for "add image" go straight to the file picker when there is no image yet. */
+function railOpen(id){
+  if(S.panel===id){openPanel(null);return}
+  openPanel(id);
+  if(id==="image"&&!S.items.some(i=>i.kind==="img")){$("imgIn").click();return}
+  const r=$("panel").getBoundingClientRect();
+  if(r.bottom>innerHeight||r.top<0)$("panel").scrollIntoView({block:r.height>innerHeight?"start":"end",behavior:"smooth"});
 }
 function openPanel(id){
   S.panel=id; $("panel").hidden=!id;
