@@ -16,6 +16,7 @@ Free, in-browser video editor that prepares videos for TikTok (9:16). Live at ht
   - App state is the `S` object.
   - Export: WebCodecs (`VideoEncoder`) + mediabunny for fast MP4 when available, else `MediaRecorder` on `cv.captureStream()` (H.264/MP4 preferred, honest codec warning otherwise).
 - `assistant.js` — "Laqta Assistant": parses typed Arabic edit requests into intents (`LaqtaAssist.parse`). It only parses text; `app.js` applies the intents.
+- `product-ad.js` / `product-ad.css` — the assistant hub behind the pink button and "Turn your product into an ad": local cut-out, drawn scenes or an uploaded background, composed on a canvas. `app.js` passes it a small bridge; without the file the text assistant still works. AI background generation is off (`AI_ON`) and its card is hidden.
 - `ads.js` — loads AdSense only when a real `ca-pub-…` ID is in `<meta name="google-adsense-account">`; manual units need `<meta name="laqta-ad-slot">`.
 - Content pages: `about.html`, `contact.html`, `privacy.html`, `guides.html`, `guide-*.html` (Arabic how-tos with an English section). Each has its own inline CSS, canonical URL, AdSense tag and Vercel Analytics script.
 - SEO/PWA: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, icons, `og.png`, `ads.txt`, `google8c175729d01e102d.html` (Search Console verification — do not delete).
