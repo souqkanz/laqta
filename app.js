@@ -947,7 +947,7 @@ $("playBtn").onclick=()=>S.playing?pause():play();
 $("scrub").addEventListener("input",e=>{scrubbing=true;seek(e.target.value/1000*total())});
 $("scrub").addEventListener("change",()=>{scrubbing=false});
 $("pClose").onclick=()=>openPanel(null);
-$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang()};
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang();hub.applyLang()};
 function setFit(m){S.fit=m;$("fitCover").setAttribute("aria-pressed",m==="cover");$("fitContain").setAttribute("aria-pressed",m==="contain")}
 $("fitCover").onclick=()=>setFit("cover");$("fitContain").onclick=()=>setFit("contain");
 $("guideBtn").onclick=e=>{const on=$("guide").hidden;$("guide").hidden=!on;e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?t("guideOff"):t("guide")};
@@ -978,7 +978,17 @@ $("setCancel").onclick=()=>{$("sheet").hidden=true};$("runCancel").onclick=cance
 $("doneBack").onclick=()=>{$("result").pause();$("sheet").hidden=true};$("saveBtn").onclick=()=>save();$("igBtn").onclick=()=>save(true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.exporting&&!S.fast){cancelExport();toast(t("e_hidden"))}});
 
-$("assistBtn").onclick=openAssist;$("assistBack").onclick=closeAssist;
+/* لوحة خدمات المساعد (product-ad.js): لا ترى من المحرّر إلا هذه الدوال. إن لم يُحمَّل الملف يبقى المساعد النصي كما كان. */
+const hub=!window.LaqtaAd?{open:openAssist,applyLang(){}}:window.LaqtaAd.mount({
+  lang:()=>lang, toast, hasClips:()=>S.clips.length>0,
+  pickedImage:()=>S.pick&&S.pick.kind==="img"?S.pick.img:null,
+  openText:()=>{openAssist();return S.clips.length>0},
+  addImage:async(blob,size)=>{const url=URL.createObjectURL(blob),img=new Image();img.src=url;
+    try{await img.decode()}catch(e){URL.revokeObjectURL(url);throw e}
+    const it={kind:"img",img,url,ar:img.naturalHeight/img.naturalWidth,size};addItem(it);it.y=.5;return it},
+  removeImage:it=>{if(S.items.indexOf(it)<0)return;S.items=S.items.filter(x=>x!==it);URL.revokeObjectURL(it.url);if(S.pick===it)select(null)}
+});
+$("assistBtn").onclick=()=>{if(S.exporting)return;pause();hub.open()};$("assistBack").onclick=closeAssist;
 $("asForm").addEventListener("submit",e=>{e.preventDefault();asSubmit($("asIn").value)});
 $("rvOk").onclick=asApprove;$("rvNo").onclick=asReject;$("rvReplay").onclick=asPreview;
 window.addEventListener("hashchange",syncAssist);
