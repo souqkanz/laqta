@@ -986,6 +986,7 @@ const hub=!window.LaqtaAd?{open:openAssist,applyLang(){}}:window.LaqtaAd.mount({
   addImage:async(blob,size)=>{const url=URL.createObjectURL(blob),img=new Image();img.src=url;
     try{await img.decode()}catch(e){URL.revokeObjectURL(url);throw e}
     const it={kind:"img",img,url,ar:img.naturalHeight/img.naturalWidth,size};addItem(it);it.y=.5;return it},
+  hasImage:it=>S.items.indexOf(it)>=0,
   removeImage:it=>{if(S.items.indexOf(it)<0)return;S.items=S.items.filter(x=>x!==it);URL.revokeObjectURL(it.url);if(S.pick===it)select(null)}
 });
 $("assistBtn").onclick=()=>{if(S.exporting)return;pause();hub.open()};$("assistBack").onclick=closeAssist;
