@@ -370,7 +370,7 @@ root.LaqtaAd.mount=function(bridge){
   const behind=()=>[...document.body.children].filter(e=>e!==wrap&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&e.id!=="toast");
 
   /* ---- open / close ---- */
-  function open(){opener=$("assistBtn");wrap.hidden=false;behind().forEach(e=>e.inert=true);view(A.src?"flow":"hub")}
+  function open(){opener=$("assistBtn");wrap.hidden=false;behind().forEach(e=>e.inert=true);paintAdd();view(A.src?"flow":"hub")}
   function close(){if(wrap.hidden)return;wrap.hidden=true;behind().forEach(e=>e.inert=false);if(opener&&opener.focus)opener.focus()}
   function view(v){
     $("adHub").hidden=v!=="hub";$("adFlow").hidden=v!=="flow";$("adBack").hidden=v==="hub";
@@ -517,7 +517,9 @@ root.LaqtaAd.mount=function(bridge){
   let tolT;$("adTol").addEventListener("input",()=>{clearTimeout(tolT);tolT=setTimeout(()=>{segment();drawCut();changed()},120)});
 
   /* ---- result ---- */
-  function clearResult(){if(A.url)URL.revokeObjectURL(A.url);A.url=A.blob=A.item=null;A.up=A.bgUp=0;A.stale=false;$("adOut").hidden=true;$("adUndoAdd").hidden=true}
+  function clearResult(){if(A.url)URL.revokeObjectURL(A.url);A.url=A.blob=A.item=null;A.up=A.bgUp=0;A.stale=false;$("adOut").hidden=true;paintAdd()}
+  /* بعد الإضافة يُقفل الزر حتى لا تتكرر؛ وإن حُذف الإعلان من المحرّر يعود متاحاً */
+  function paintAdd(){if(A.item&&bridge.hasImage&&!bridge.hasImage(A.item))A.item=null;$("adAdd").disabled=!!A.item;$("adUndoAdd").hidden=!A.item}
   async function make(){
     if(A.busy||!A.src)return;clearTimeout(tolT);if(A.mode==="cut"&&!A.own)segment();
     const whole=A.mode==="whole",w=A.src.width,h=A.src.height,my=A.token;let box;
@@ -539,9 +541,9 @@ root.LaqtaAd.mount=function(bridge){
     try{await $("adImg").decode()}catch(e){}$("adOut").scrollIntoView({block:"start",behavior:"smooth"});
   }
   $("adAdd").onclick=async()=>{if(!A.blob||A.item)return;$("adAdd").disabled=true;
-    try{A.item=await bridge.addImage(A.blob,A.made==="story"?1:.9);$("adUndoAdd").hidden=false;bridge.toast(t(bridge.hasClips()?"added":"addedNo"))}catch(e){err("e_make")}
-    $("adAdd").disabled=false};
-  $("adUndoAdd").onclick=()=>{if(A.item)bridge.removeImage(A.item);A.item=null;$("adUndoAdd").hidden=true;$("adAdd").focus();bridge.toast(t("removed"))};
+    try{A.item=await bridge.addImage(A.blob,A.made==="story"?1:.9);close();bridge.toast(t(bridge.hasClips()?"added":"addedNo"))}catch(e){err("e_make");bridge.toast(t("e_make"))}
+    paintAdd()};
+  $("adUndoAdd").onclick=()=>{if(A.item)bridge.removeImage(A.item);A.item=null;paintAdd();$("adAdd").focus();bridge.toast(t("removed"))};
   $("adDl").onclick=()=>{if(!A.blob)return;const a=document.createElement("a");a.href=A.url;a.download="laqta-ad-"+SIZES[A.made].join("x")+".png";document.body.append(a);a.click();a.remove()};
   $("adRetry").onclick=()=>{$("adMode").scrollIntoView({block:"center",behavior:"smooth"});$("adMode").querySelector("button").focus({preventScroll:true})};
 
